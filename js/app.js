@@ -855,6 +855,7 @@
   // ---------- Initialize Portal ----------
   function init() {
     window.AGRIVISION_REFRESH_MANDI = renderMandi;
+    window.AGRIVISION_TOAST = showToast;
     applyTheme(state.theme);
     renderCrops();
     initPlanner();

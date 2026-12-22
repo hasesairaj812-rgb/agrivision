@@ -294,10 +294,11 @@
         <div class="panel-card" style="padding:18px">
           <h4 style="margin:0 0 12px;font-size:1rem">My Profile</h4>
           <form id="profileUpdateForm">
+            <div class="auth-alert" id="profileAlert" role="status" aria-live="polite"></div>
             <div class="field"><label>Full Name</label><input type="text" id="profName" value="${esc(p.full_name || '')}" required /></div>
             <div class="field"><label>Village / Taluka</label><input type="text" id="profVillage" value="${esc(p.village || '')}" /></div>
             <div class="field"><label>Phone (optional)</label><input type="tel" id="profPhone" value="${esc(p.phone || '')}" placeholder="10-digit mobile" /></div>
-            <button type="submit" class="btn btn-primary btn-sm">Save Profile</button>
+            <button type="submit" class="btn btn-primary btn-sm" id="saveProfileBtn">Save Profile</button>
           </form>
         </div>
 
@@ -324,14 +325,43 @@
     document.getElementById('logoutBtn').addEventListener('click', handleLogout);
     document.getElementById('profileUpdateForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const btn = document.getElementById('saveProfileBtn');
+      const alertBox = document.getElementById('profileAlert');
+      const newName = document.getElementById('profName').value.trim();
+      const newVillage = document.getElementById('profVillage').value.trim();
+      const newPhone = document.getElementById('profPhone').value.trim();
+
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+      alertBox.className = 'auth-alert';
+
       const { error } = await sb.from('profiles').update({
-        full_name: document.getElementById('profName').value.trim(),
-        village: document.getElementById('profVillage').value.trim(),
-        phone: document.getElementById('profPhone').value.trim()
+        full_name: newName,
+        village: newVillage,
+        phone: newPhone
       }).eq('id', cloud.user.id);
-      if (error) return alert('Could not update profile: ' + error.message);
+
+      btn.disabled = false;
+      if (error) {
+        btn.textContent = 'Save Profile';
+        alertBox.textContent = 'Could not update profile: ' + error.message;
+        alertBox.className = 'auth-alert show error';
+        return;
+      }
+
       await refreshUserProfile();
-      openDashboardModal();
+      await renderFarmerDashboard(box);
+      const freshAlert = document.getElementById('profileAlert');
+      if (freshAlert) {
+        freshAlert.textContent = '✅ Profile saved successfully!';
+        freshAlert.className = 'auth-alert show success';
+      }
+      const freshBtn = document.getElementById('saveProfileBtn');
+      if (freshBtn) {
+        freshBtn.textContent = '✓ Saved';
+        setTimeout(() => { if (document.getElementById('saveProfileBtn')) document.getElementById('saveProfileBtn').textContent = 'Save Profile'; }, 2400);
+      }
+      if (window.AGRIVISION_TOAST) window.AGRIVISION_TOAST('✅ Profile saved successfully!');
     });
   }
 
