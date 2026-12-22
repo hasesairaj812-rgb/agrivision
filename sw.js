@@ -5,11 +5,11 @@
    - Supabase API & Open-Meteo weather: Always network-first (never stale auth/prices)
    ========================================================================== */
 
-const CACHE_NAME = 'agrivision-v3';
+const CACHE_NAME = 'agrivision-v4';
 const APP_SHELL = [
   './',
   './index.html',
-  './manifest.webmanifest',
+  './manifest.json',
   './css/styles.css',
   './js/supabase-config.js',
   './js/i18n.js',

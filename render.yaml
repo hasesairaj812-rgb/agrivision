@@ -12,6 +12,6 @@ services:
       - path: /*
         name: Referrer-Policy
         value: strict-origin-when-cross-origin
-      - path: /manifest.webmanifest
+      - path: /manifest.json
         name: Content-Type
         value: application/manifest+json; charset=utf-8
