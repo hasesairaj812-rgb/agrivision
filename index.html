@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriVision — Smart Agriculture Information Portal | Sangamner &amp; Maharashtra</title>
+  <meta name="description" content="AgriVision is a bilingual (English &amp; Marathi) agriculture information portal offering crop guides, profit estimator, 12-month seasonal calendar, live weather &amp; mandi trends, government schemes, and farmer support." />
+  <meta property="og:title" content="AgriVision — Smart Agriculture Information Portal" />
+  <meta property="og:description" content="Crop guides, profit planner, seasonal farming calendar, weather &amp; mandi rates, government schemes, and farmer support for Sangamner &amp; Maharashtra." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231E4D36'/%3E%3Cpath d='M18 46c0-14 10-26 28-28-2 18-14 28-28 28Z' fill='%23F4C06E'/%3E%3Cpath d='M18 46 42 22' stroke='%231E4D36' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <!-- Editorial Typography with Graceful System Fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Seasonal Advisory Strip -->
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <div class="top-strip-left">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span data-i18n="stripText">Sangamner &amp; Ahilyanagar Region • Rabi Advisory Active — Monitor morning dew on onion &amp; wheat</span>
+      </div>
+      <a href="#market" data-i18n="stripLink">Check Weather &amp; Mandi →</a>
+      <span class="db-pill offline" id="dbStatusPill" title="Database connection status">● Local Mode</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a href="#home" class="brand" aria-label="AgriVision Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          Agri<span>Vision</span>
+          <span class="brand-sub" data-i18n="brandSub">Smart Farming Portal</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#crops" data-i18n="navCrops">Crop Guides</a>
+        <a href="#fertilizers" data-i18n="navFertilizers">Fertilizers</a>
+        <a href="#planner" data-i18n="navPlanner">Profit Planner</a>
+        <a href="#calendar" data-i18n="navCalendar">Season Calendar</a>
+        <a href="#market" data-i18n="navMarket">Weather &amp; Mandi</a>
+        <a href="#schemes" data-i18n="navSchemes">Schemes</a>
+        <a href="#support" data-i18n="navSupport">Support</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language between English and Marathi" title="Switch EN / मराठी">
+          <span id="langLabel">मराठी</span>
+        </button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle light/dark theme">
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+        </button>
+        <button class="icon-btn" id="openSavedBtn" type="button" aria-label="Open saved farm plan" title="Saved farm plan">
+          <span aria-hidden="true">🔖</span>
+          <span class="badge-count" id="savedCount">0</span>
+        </button>
+        <button class="auth-btn" id="authHeaderBtn" type="button" data-i18n="loginBtn">Login</button>
+        <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="Open mobile menu" aria-expanded="false">
+          <span id="menuIcon" aria-hidden="true">☰</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation">
+    <a href="#crops" data-i18n="navCrops">Crop Guides</a>
+    <a href="#fertilizers" data-i18n="navFertilizers">Fertilizers</a>
+    <a href="#planner" data-i18n="navPlanner">Profit Planner</a>
+    <a href="#calendar" data-i18n="navCalendar">Season Calendar</a>
+    <a href="#market" data-i18n="navMarket">Weather &amp; Mandi</a>
+    <a href="#schemes" data-i18n="navSchemes">Schemes</a>
+    <a href="#support" data-i18n="navSupport">Support</a>
+    <button type="button" class="btn btn-primary" id="mobileAuthBtn" style="margin-top:8px">Farmer / Admin Login</button>
+  </nav>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <img class="hero-bg" src="assets/hero-farm.jpg" alt="Golden sunrise over green terraced farmland and misty hills" id="heroImg" />
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-badge" data-i18n="heroBadge">🌾 Built for Sangamner &amp; Maharashtra Farmers</span>
+          <h1 data-i18n="heroTitle">Grow smarter with <em>clear local guidance</em> for every season.</h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            Your all-in-one agricultural knowledge hub — detailed crop playbooks, a smart profit &amp; input planner, 12-month seasonal calendar, live weather &amp; mandi awareness, government schemes, and instant pest support.
+          </p>
+          <div class="hero-actions">
+            <a href="#crops" class="btn btn-accent" data-i18n="heroCtaPrimary">Explore Crop Guides</a>
+            <a href="#planner" class="btn hero-btn-outline" data-i18n="heroCtaSecondary">Estimate Crop Profit</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>9+</strong>
+              <span data-i18n="statCrops">Curated Crop Guides</span>
+            </div>
+            <div class="hero-stat">
+              <strong>6</strong>
+              <span data-i18n="statSchemes">Govt Schemes Mapped</span>
+            </div>
+            <div class="hero-stat">
+              <strong>2 Lang</strong>
+              <span data-i18n="statLang">English + मराठी Ready</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Weather Snapshot Widget -->
+        <aside class="hero-weather-card" aria-label="Sangamner weather snapshot">
+          <div class="hw-top">
+            <div class="hw-location">📍 Sangamner, MH</div>
+            <span class="hw-source" id="heroWeatherSource">Demo · Sangamner</span>
+          </div>
+          <div class="hw-main">
+            <div class="hw-temp" id="heroWeatherTemp">26°</div>
+            <div class="hw-cond">
+              <strong id="heroWeatherCond">Clear &amp; Breezy</strong>
+              <span>19.57° N, 74.21° E</span>
+            </div>
+          </div>
+          <div class="hw-metrics">
+            <div class="hw-metric">
+              <span>Humidity</span>
+              <strong id="heroWeatherHumidity">44%</strong>
+            </div>
+            <div class="hw-metric">
+              <span>Wind</span>
+              <strong id="heroWeatherWind">11 km/h</strong>
+            </div>
+            <div class="hw-metric">
+              <span>Rain Risk</span>
+              <strong id="heroWeatherRain">8%</strong>
+            </div>
+          </div>
+          <p class="hw-advisory" id="heroWeatherAdvisory">
+            Low wind and dry foliage between 7:00–10:00 AM offer a good window for preventive bio-spraying on onion &amp; wheat.
+          </p>
+          <div class="hw-actions">
+            <span style="opacity:0.78">Field Spray Window</span>
+            <button type="button" class="hw-refresh" id="heroRefreshWeather" data-i18n="btnRefreshLive">↻ Refresh Live</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 5 Quick Topic Pillar Cards (Matches PDF Topic 3 Scope) -->
+    <div class="pillars-strip">
+      <div class="container">
+        <div class="pillars-grid">
+          <a href="#crops" class="pillar-card">
+            <span class="pillar-icon" aria-hidden="true">🌱</span>
+            <strong data-i18n="pillar1Title">Crop Guides</strong>
+            <span data-i18n="pillar1Sub">Sowing, soil, irrigation &amp; pests</span>
+          </a>
+          <a href="#calendar" class="pillar-card">
+            <span class="pillar-icon" aria-hidden="true">📅</span>
+            <strong data-i18n="pillar2Title">Season Calendar</strong>
+            <span data-i18n="pillar2Sub">Month-by-month farm actions</span>
+          </a>
+          <a href="#market" class="pillar-card">
+            <span class="pillar-icon" aria-hidden="true">🌦️</span>
+            <strong data-i18n="pillar3Title">Weather &amp; Mandi</strong>
+            <span data-i18n="pillar3Sub">Forecast &amp; 7-day price trends</span>
+          </a>
+          <a href="#schemes" class="pillar-card">
+            <span class="pillar-icon" aria-hidden="true">🏛️</span>
+            <strong data-i18n="pillar4Title">Govt Schemes</strong>
+            <span data-i18n="pillar4Sub">PM-KISAN, PMFBY &amp; MahaDBT</span>
+          </a>
+          <a href="#support" class="pillar-card">
+            <span class="pillar-icon" aria-hidden="true">📞</span>
+            <strong data-i18n="pillar5Title">Farmer Support</strong>
+            <span data-i18n="pillar5Sub">Symptom checker &amp; helplines</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. Regional Crop Guides -->
+    <section class="section" id="crops">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow" data-i18n="cropsEyebrow">Crop Playbooks</span>
+            <h2 data-i18n="cropsTitle">Regional Crop Guides</h2>
+            <p data-i18n="cropsSub">Search and filter Sangamner &amp; Ahilyanagar’s major Kharif, Rabi, Zaid, and Perennial crops. Open any card for sowing schedules, NPK doses, and pest remedies.</p>
+          </div>
+        </div>
+
+        <div class="toolbar reveal">
+          <div class="filter-group" id="seasonFilters" role="tablist" aria-label="Filter crops by season">
+            <button class="chip active" type="button" data-season="All" data-i18n="allSeasons">All Seasons</button>
+            <button class="chip" type="button" data-season="Kharif">Kharif</button>
+            <button class="chip" type="button" data-season="Rabi">Rabi</button>
+            <button class="chip" type="button" data-season="Zaid">Zaid</button>
+            <button class="chip" type="button" data-season="Perennial">Perennial</button>
+          </div>
+          <div class="search-box">
+            <span class="search-ico" aria-hidden="true">🔍</span>
+            <input type="search" id="cropSearch" placeholder="Search crop (e.g. Onion, Wheat, Grape)..." data-i18n-placeholder="searchPlaceholder" aria-label="Search crops" />
+          </div>
+        </div>
+
+        <div class="crop-grid" id="cropGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 1B. Fertilizer & Soil Nutrient Guide (Synced with Supabase) -->
+    <section class="section" id="fertilizers" style="padding-top:16px">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow" data-i18n="fertEyebrow">Soil Nutrition &amp; NPK</span>
+            <h2 data-i18n="fertTitle">Fertilizer &amp; Manure Guide</h2>
+            <p data-i18n="fertSub">Explore chemical, complex NPK, organic manures, and micronutrients with recommended doses, crop matches, indicative prices, and safe application tips — synced live from Supabase.</p>
+          </div>
+        </div>
+
+        <div class="toolbar reveal">
+          <div class="filter-group" id="fertFilters" role="tablist" aria-label="Filter fertilizers by category">
+            <button class="chip active" type="button" data-fcat="All">All</button>
+            <button class="chip" type="button" data-fcat="Nitrogen">Nitrogen</button>
+            <button class="chip" type="button" data-fcat="Phosphorus">Phosphorus</button>
+            <button class="chip" type="button" data-fcat="Potassium">Potassium</button>
+            <button class="chip" type="button" data-fcat="Complex NPK">Complex NPK</button>
+            <button class="chip" type="button" data-fcat="Organic">Organic</button>
+            <button class="chip" type="button" data-fcat="Micronutrient">Micronutrient</button>
+          </div>
+          <div class="search-box">
+            <span class="search-ico" aria-hidden="true">🔍</span>
+            <input type="search" id="fertSearch" placeholder="Search Urea, DAP, Organic, Neem..." aria-label="Search fertilizers" />
+          </div>
+        </div>
+
+        <div class="fert-grid reveal" id="fertGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Crop Input & Profit Estimator -->
+    <section class="section section-alt" id="planner">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow" data-i18n="plannerEyebrow">Smart Utility</span>
+            <h2 data-i18n="plannerTitle">Crop Input &amp; Profit Estimator</h2>
+            <p data-i18n="plannerSub">Plan before you sow. Pick a crop, enter your land area, and choose soil &amp; irrigation to get indicative seed quantity, input cost, expected yield, and projected net profit.</p>
+          </div>
+        </div>
+
+        <div class="planner-card reveal">
+          <div class="planner-controls">
+            <h3 data-i18n="plannerFormTitle">Configure Your Plot</h3>
+            <p data-i18n="plannerFormSub">Estimates adjust dynamically for land unit, soil match, and irrigation type.</p>
+
+            <div class="field">
+              <label for="plannerCrop" data-i18n="lblCrop">Select Crop</label>
+              <select id="plannerCrop"></select>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="plannerArea" data-i18n="lblArea">Land Area</label>
+                <input type="number" id="plannerArea" min="0.25" max="100" step="0.25" value="2" />
+              </div>
+              <div class="field">
+                <label for="plannerUnit" data-i18n="lblUnit">Unit</label>
+                <select id="plannerUnit">
+                  <option value="acre">Acres</option>
+                  <option value="hectare">Hectares</option>
+                  <option value="guntha">Guntha</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="plannerSoil" data-i18n="lblSoil">Soil Type</label>
+              <select id="plannerSoil">
+                <option value="black">Deep Black Soil (काळी कसदार)</option>
+                <option value="loamy">Medium Loamy Soil (पोयटा)</option>
+                <option value="red">Light / Red Soil (तांबडी / हलकी)</option>
+                <option value="sandy">Sandy Loam (वालुकामय)</option>
+              </select>
+            </div>
+
+            <div class="field" style="margin-bottom:0">
+              <label for="plannerIrrigation" data-i18n="lblIrrigation">Irrigation Method</label>
+              <select id="plannerIrrigation">
+                <option value="drip">Drip / Micro-Irrigation (+15% yield efficiency)</option>
+                <option value="sprinkler">Sprinkler Irrigation (+8% yield efficiency)</option>
+                <option value="flood">Flood / Furrow Irrigation (Baseline)</option>
+                <option value="rainfed">Rainfed Only (-15% yield risk buffer)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="planner-output" aria-live="polite">
+            <div class="profit-banner">
+              <div>
+                <span data-i18n="estProfit">Projected Net Profit</span>
+                <strong id="outProfit">₹0</strong>
+              </div>
+              <div class="profit-roi" id="outRoi">ROI 0%</div>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <span>Total Input Cost</span>
+                <strong id="outCost">₹0</strong>
+              </div>
+              <div class="kpi-box">
+                <span>Expected Gross Revenue</span>
+                <strong id="outRevenue">₹0</strong>
+              </div>
+              <div class="kpi-box">
+                <span>Estimated Yield</span>
+                <strong id="outYield">0 qtl</strong>
+              </div>
+              <div class="kpi-box">
+                <span>Seed / Planting Material</span>
+                <strong id="outSeed">0 kg</strong>
+              </div>
+            </div>
+
+            <div class="breakdown-bar">
+              <div class="breakdown-labels">
+                <span id="barCostLabel">Input Cost: 0%</span>
+                <span id="barProfitLabel">Net Margin: 0%</span>
+              </div>
+              <div class="bar-track" role="img" aria-label="Cost versus profit bar chart">
+                <div class="bar-cost" id="barCost" style="width:45%"></div>
+                <div class="bar-profit" id="barProfit" style="width:55%"></div>
+              </div>
+            </div>
+
+            <div class="planner-note" id="outCompatibility">
+              Select parameters to see soil match and irrigation advice.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 12-Month Seasonal Farming Calendar -->
+    <section class="section" id="calendar">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow" data-i18n="calEyebrow">Seasonal Farming Tips</span>
+            <h2 data-i18n="calTitle">12-Month Farming Calendar</h2>
+            <p data-i18n="calSub">Click any month to view key sowing windows, irrigation priorities, pest watch alerts, and harvest reminders across Maharashtra’s three cropping seasons.</p>
+          </div>
+        </div>
+
+        <div class="calendar-months reveal" id="calendarMonths" role="tablist" aria-label="Months of the year"></div>
+        <div class="calendar-panel reveal" id="calendarPanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 4. Weather Forecast & Mandi Market Awareness -->
+    <section class="section section-alt" id="market">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow" data-i18n="marketEyebrow">Weather &amp; Market Awareness</span>
+            <h2 data-i18n="marketTitle">Live Weather &amp; Mandi Snapshot</h2>
+            <p data-i18n="marketSub">Plan spraying and selling windows wisely. Click “Refresh Live” to fetch real-time Sangamner weather via Open-Meteo (zero API key required), with reliable offline fallback.</p>
+          </div>
+        </div>
+
+        <div class="market-weather-grid reveal">
+          <!-- 5-Day Forecast Card -->
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>5-Day Field Forecast</h3>
+                <p id="forecastStatus">Sangamner (Ahilyanagar) • Indicative Demo Data</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="marketRefreshWeather" data-i18n="btnRefreshLive">↻ Refresh Live</button>
+            </div>
+            <div class="forecast-list" id="forecastList"></div>
+            <div class="spray-alert">
+              <strong>🧪 Spray &amp; Irrigation Advisory</strong>
+              <span id="forecastAdvisory">Check wind speed before morning spraying.</span>
+            </div>
+            <p style="font-size:0.75rem;color:var(--ink-subtle);margin:14px 0 0" data-i18n="disclaimerWeather">
+              Note: Open-Meteo provides keyless live weather when online. Offline fallback shows indicative Sangamner averages.
+            </p>
+          </div>
+
+          <!-- Mandi Prices & 7-Day Sparkline Card -->
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>Regional Mandi Rates</h3>
+                <p>Indicative ₹ / Quintal across nearby APMCs</p>
+              </div>
+              <div class="filter-group" id="mandiFilters">
+                <button class="chip active" type="button" data-cat="All">All</button>
+                <button class="chip" type="button" data-cat="Vegetable">Veg</button>
+                <button class="chip" type="button" data-cat="Fruit">Fruit</button>
+                <button class="chip" type="button" data-cat="Grain">Grain</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="mandi-table">
+                <thead>
+                  <tr>
+                    <th>Crop &amp; APMC</th>
+                    <th>Modal Price</th>
+                    <th>7-Day Trend</th>
+                    <th>Change</th>
+                  </tr>
+                </thead>
+                <tbody id="mandiTableBody"></tbody>
+              </table>
+            </div>
+
+            <p style="font-size:0.75rem;color:var(--ink-subtle);margin:14px 0 0" data-i18n="disclaimerMandi">
+              Indicative mandi prices (₹/quintal) for educational &amp; competition demonstration — verify daily rates at your local APMC or e-NAM before selling.
+            </p>
+          </div>
+        </div>
+
+        <!-- Regional Climate & Rainfall Zones -->
+        <div class="climate-wrap reveal">
+          <div style="margin-bottom:16px">
+            <h3 style="font-family:var(--font-display);font-size:1.5rem;margin:0 0 4px" data-i18n="climateTitle">Regional Climate &amp; Rainfall Zones</h3>
+            <p style="margin:0;color:var(--ink-muted);font-size:0.9rem" data-i18n="climateSub">Temperature, rainfall, humidity &amp; soil advisories across Sangamner and nearby microclimates.</p>
+          </div>
+          <div class="climate-grid" id="climateGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Government Schemes & Subsidies -->
+    <section class="section" id="schemes">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow" data-i18n="schemesEyebrow">Farmer Benefits</span>
+            <h2 data-i18n="schemesTitle">Government Schemes &amp; Subsidies</h2>
+            <p data-i18n="schemesSub">Filter central and Maharashtra state schemes by farmer profile, inspect required documents, and bookmark schemes to your personal farm plan.</p>
+          </div>
+        </div>
+
+        <div class="toolbar reveal">
+          <div class="filter-group" id="schemeFilters">
+            <button class="chip active" type="button" data-eligibility="all">All Farmers</button>
+            <button class="chip" type="button" data-eligibility="small">Small &amp; Marginal</button>
+            <button class="chip" type="button" data-eligibility="horticulture">Horticulture / Drip</button>
+            <button class="chip" type="button" data-eligibility="tenant">Tenant / Sharecropper</button>
+          </div>
+        </div>
+
+        <div class="schemes-grid reveal" id="schemesGrid"></div>
+      </div>
+    </section>
+
+    <!-- 6. Farmer Support, Symptom Checker & Helplines -->
+    <section class="section section-alt" id="support">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow" data-i18n="supportEyebrow">Farmer Support Hub</span>
+            <h2 data-i18n="supportTitle">Crop Symptom Checker &amp; Helplines</h2>
+            <p data-i18n="supportSub">Identify common leaf, stem, and fruit issues in seconds, call toll-free support lines directly, or send a question to save in your local query log.</p>
+          </div>
+        </div>
+
+        <div class="support-grid reveal">
+          <!-- Interactive Symptom Checker -->
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3 data-i18n="checkerTitle">Quick Crop Symptom Checker</h3>
+                <p data-i18n="checkerSub">Select a crop and visible symptom to get organic and recommended management steps.</p>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="symCrop">Crop</label>
+                <select id="symCrop">
+                  <option value="onion">Onion (कांदा)</option>
+                  <option value="tomato">Tomato (टोमॅटो)</option>
+                  <option value="wheat">Wheat (गहू)</option>
+                  <option value="pomegranate">Pomegranate (डाळिंब)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="symSign">Visible Symptom</label>
+                <select id="symSign"></select>
+              </div>
+            </div>
+            <div class="diagnosis-result" id="diagnosisResult" aria-live="polite"></div>
+          </div>
+
+          <!-- Verified Helplines -->
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3 data-i18n="helplinesTitle">Verified Support Helplines &amp; Labs</h3>
+                <p data-i18n="helplinesSub">Tap any number on mobile to dial directly. Keep your 7/12 extract &amp; Aadhaar ready for scheme queries.</p>
+              </div>
+            </div>
+            <div class="helpline-list" id="helplineList"></div>
+          </div>
+        </div>
+
+        <!-- Ask Query Form + FAQ Accordion -->
+        <div class="ask-faq-grid reveal">
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3 data-i18n="askTitle">Ask AgriVision Expert</h3>
+                <p data-i18n="askSub">Log your field question locally for your farm records and follow-up consultation.</p>
+              </div>
+            </div>
+            <form id="queryForm">
+              <div class="field-row">
+                <div class="field">
+                  <label for="qName">Farmer Name</label>
+                  <input type="text" id="qName" required placeholder="e.g. Rajesh Patil" />
+                </div>
+                <div class="field">
+                  <label for="qVillage">Village / Taluka</label>
+                  <input type="text" id="qVillage" required placeholder="e.g. Sangamner" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="qTopic">Crop / Scheme Topic</label>
+                <input type="text" id="qTopic" required placeholder="e.g. Onion thrips control / MahaDBT drip" />
+              </div>
+              <div class="field">
+                <label for="qDetails">Question Details</label>
+                <textarea id="qDetails" rows="3" required placeholder="Describe soil, crop stage, or issue..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Save Question Locally</button>
+              <div class="form-toast" id="queryToast" role="status"></div>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3 data-i18n="faqTitle">Frequently Asked Questions</h3>
+                <p>Quick answers about AgriVision features &amp; data</p>
+              </div>
+            </div>
+            <div id="faqList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand footer-brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+              </svg>
+            </span>
+            <span class="brand-text">
+              Agri<span>Vision</span>
+              <span class="brand-sub">Smart Farming Portal</span>
+            </span>
+          </div>
+          <p>
+            An open educational agriculture portal built for the AI-Powered Web Design &amp; Prompt Engineering Challenge (Technofest 2026–27), Dept. of Computer Science, Sangamner.
+          </p>
+        </div>
+
+        <div>
+          <h4>Explore</h4>
+          <ul class="footer-links">
+            <li><a href="#crops">Crop Guides</a></li>
+            <li><a href="#planner">Profit Estimator</a></li>
+            <li><a href="#calendar">Season Calendar</a></li>
+            <li><a href="#market">Weather &amp; Mandi</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Resources</h4>
+          <ul class="footer-links">
+            <li><a href="#schemes">Govt Schemes</a></li>
+            <li><a href="#support">Symptom Checker</a></li>
+            <li><a href="docs/prompt-log.html">Prompt Engineering Log</a></li>
+            <li><a href="https://enam.gov.in/web/" target="_blank" rel="noopener noreferrer">e-NAM Portal ↗</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Emergency Helpline</h4>
+          <p style="font-size:1.35rem;font-weight:700;color:#fff;margin:0 0 6px">
+            <a href="tel:18001801551">1800-180-1551</a>
+          </p>
+          <p style="margin:0 0 12px">Kisan Call Centre • Toll-Free 24×7</p>
+          <p style="font-size:0.78rem;margin:0">Built with semantic HTML5, CSS3 &amp; Vanilla ES6+. Zero API keys stored.</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 AgriVision • Topic 3: Agriculture Information Portal</span>
+        <span>Indicative rates &amp; advisories for educational demonstration — consult local KVK before critical decisions.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Crop Playbook Modal -->
+  <div class="modal-backdrop" id="cropModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="cropModalTitle">
+    <div class="modal">
+      <button class="modal-close" id="closeCropModal" type="button" aria-label="Close crop playbook">×</button>
+      <div id="cropModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Saved Farm Plan Drawer -->
+  <div class="drawer-backdrop" id="savedDrawerBackdrop" role="dialog" aria-modal="true" aria-label="Saved Farm Plan">
+    <aside class="drawer">
+      <div class="drawer-head">
+        <h3>🔖 My Farm Plan</h3>
+        <button class="icon-btn" id="closeSavedDrawer" type="button" aria-label="Close saved plan drawer">×</button>
+      </div>
+      <div class="drawer-content" id="savedDrawerContent"></div>
+      <div class="drawer-foot">
+        <button type="button" class="btn btn-primary" id="printPlanBtn" style="flex:1">Print Plan</button>
+        <button type="button" class="btn btn-outline" id="clearSavedBtn">Clear</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Auth Modal (Farmer Sign In / Sign Up / Admin Login) -->
+  <div class="modal-backdrop" id="authModalBackdrop" role="dialog" aria-modal="true" aria-label="AgriVision Login">
+    <div class="modal modal-narrow">
+      <button class="modal-close" id="closeAuthModal" type="button" aria-label="Close login dialog">×</button>
+      <div class="modal-body" style="padding-top:26px">
+        <span class="eyebrow">Supabase Auth</span>
+        <h3 style="font-family:var(--font-display);font-size:1.6rem;margin:0 0 6px">Welcome to AgriVision</h3>
+        <p style="color:var(--ink-muted);font-size:0.86rem;margin:0 0 18px">Sign in to sync your farm plan, ask experts, or manage live portal data as an admin.</p>
+
+        <div class="tab-bar" role="tablist">
+          <button type="button" class="tab-btn active" data-auth-tab="farmer-in">Farmer Login</button>
+          <button type="button" class="tab-btn" data-auth-tab="farmer-up">Register</button>
+          <button type="button" class="tab-btn" data-auth-tab="admin-in">Admin Login</button>
+        </div>
+
+        <div class="auth-alert" id="authAlert" role="alert"></div>
+
+        <form id="authLoginForm">
+          <div class="field">
+            <label for="loginEmail">Email Address</label>
+            <input type="text" id="loginEmail" required placeholder="farmer@example.com" autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" required minlength="6" placeholder="••••••••" autocomplete="current-password" style="width:100%;padding:11px 14px;border-radius:var(--r-sm);border:1.5px solid var(--border-strong);background:var(--surface)" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%" id="loginSubmitBtn">Sign In</button>
+        </form>
+
+        <form id="authSignupForm" style="display:none">
+          <div class="field">
+            <label for="signupName">Full Name</label>
+            <input type="text" id="signupName" required placeholder="e.g. Rajesh Patil" />
+          </div>
+          <div class="field">
+            <label for="signupVillage">Village / Taluka</label>
+            <input type="text" id="signupVillage" required placeholder="e.g. Sangamner" />
+          </div>
+          <div class="field">
+            <label for="signupEmail">Email Address</label>
+            <input type="text" id="signupEmail" required placeholder="farmer@example.com" autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="signupPassword">Create Password (min 6 chars)</label>
+            <input type="password" id="signupPassword" required minlength="6" placeholder="At least 6 characters" autocomplete="new-password" style="width:100%;padding:11px 14px;border-radius:var(--r-sm);border:1.5px solid var(--border-strong);background:var(--surface)" />
+          </div>
+          <button type="submit" class="btn btn-accent" style="width:100%">Create Farmer Account</button>
+        </form>
+
+        <div class="auth-role-note" id="authRoleNote">
+          🔒 Secured by <strong>Supabase Auth + Postgres Row Level Security (RLS)</strong>. New registrations always receive the <code>farmer</code> role; admin privileges are strictly server-assigned in the database.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Role-Aware Dashboard Modal (Farmer Profile / Admin Management Panel) -->
+  <div class="modal-backdrop" id="dashboardModalBackdrop" role="dialog" aria-modal="true" aria-label="AgriVision Account Dashboard">
+    <div class="modal modal-wide">
+      <button class="modal-close" id="closeDashboardModal" type="button" aria-label="Close dashboard">×</button>
+      <div class="modal-body" style="padding-top:26px" id="dashboardContent"></div>
+    </div>
+  </div>
+
+  <!-- Global Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Pinned Supabase JS v2 CDN + Dedicated Project Config -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/cloud.js"></script>
+</body>
+</html>
