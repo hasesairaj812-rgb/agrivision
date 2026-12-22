@@ -71,7 +71,7 @@ window.AGRIVISION_I18N = {
     faqTitle: 'Frequently Asked Questions',
     btnRefreshLive: '↻ Refresh Live',
     disclaimerWeather: 'Note: Open-Meteo provides keyless live weather when online. Offline fallback shows indicative Sangamner averages.',
-    disclaimerMandi: 'Indicative mandi prices (₹/quintal) for educational & competition demonstration — verify daily rates at your local APMC or e-NAM before selling.',
+    disclaimerMandi: 'Indicative mandi prices (₹/quintal) for reference only — verify daily rates at your local APMC or e-NAM before selling.',
     fertEyebrow: 'Soil Nutrition & NPK',
     fertTitle: 'Fertilizer & Manure Guide',
     fertSub: 'Explore chemical, complex NPK, organic manures, and micronutrients with recommended doses, crop matches, indicative prices, and safe application tips — synced live from Supabase.',
