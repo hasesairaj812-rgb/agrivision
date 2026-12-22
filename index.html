@@ -8,7 +8,13 @@
   <meta property="og:title" content="AgriVision — Smart Agriculture Information Portal" />
   <meta property="og:description" content="Crop guides, profit planner, seasonal farming calendar, weather &amp; mandi rates, government schemes, and farmer support for Sangamner &amp; Maharashtra." />
   <meta property="og:type" content="website" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231E4D36'/%3E%3Cpath d='M18 46c0-14 10-26 28-28-2 18-14 28-28 28Z' fill='%23F4C06E'/%3E%3Cpath d='M18 46 42 22' stroke='%231E4D36' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#1E4D36" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AgriVision" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="icon" type="image/png" href="assets/icon-192.png" />
 
   <!-- Editorial Typography with Graceful System Fallbacks -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -28,6 +34,7 @@
         <span data-i18n="stripText">Sangamner &amp; Ahilyanagar Region • Rabi Advisory Active — Monitor morning dew on onion &amp; wheat</span>
       </div>
       <a href="#market" data-i18n="stripLink">Check Weather &amp; Mandi →</a>
+      <button type="button" id="installAppBtn" class="db-pill" style="display:none;cursor:pointer;background:#F4C06E;color:#142B1F;border-color:#F4C06E">📲 Install App</button>
       <span class="db-pill offline" id="dbStatusPill" title="Database connection status">● Local Mode</span>
     </div>
   </div>

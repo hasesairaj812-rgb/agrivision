@@ -822,6 +822,36 @@
     }
   }
 
+  // ---------- Progressive Web App (Install Prompt + Offline SW) ----------
+  let deferredInstallPrompt = null;
+  function initPWA() {
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+    const installBtn = document.getElementById('installAppBtn');
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (installBtn) installBtn.style.display = 'inline-flex';
+    });
+    if (installBtn) {
+      installBtn.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice.outcome === 'accepted') {
+          showToast('📲 Installing AgriVision App...');
+          installBtn.style.display = 'none';
+        }
+        deferredInstallPrompt = null;
+      });
+    }
+    window.addEventListener('appinstalled', () => {
+      if (installBtn) installBtn.style.display = 'none';
+      showToast('✅ AgriVision App installed!');
+    });
+  }
+
   // ---------- Initialize Portal ----------
   function init() {
     window.AGRIVISION_REFRESH_MANDI = renderMandi;
@@ -837,6 +867,7 @@
     updateSavedCount();
     applyLanguage(state.lang);
     bindEvents();
+    initPWA();
   }
 
   if (document.readyState === 'loading') {
