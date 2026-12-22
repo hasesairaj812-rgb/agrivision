@@ -13,7 +13,7 @@
 ---
 
 ## Live Deployment & Repository
-- **Live Website URL:** *(Add your GitHub Pages / Netlify / Vercel URL here after deployment)*
+- **Live Website URL:** https://agrivision-mp20.onrender.com
 - **Public GitHub Repository:** https://github.com/hasesairaj812-rgb/agrivision
 - **Student Details:** *(Update with your Name, Class, and Roll No. before submission)*
 
