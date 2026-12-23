@@ -1,7 +1,6 @@
 /* ==========================================================================
    AgriVision — Smart Agriculture Information Portal
    Design System & Responsive Stylesheet
-   Topic 3: Agriculture Information Portal | Technofest 2026-27
    Palette: Deep Forest Emerald (#1E4D36) + Warm Parchment (#FAF8F2) + Harvest Amber (#D48224)
    ========================================================================== */
 
@@ -2144,7 +2143,7 @@ button {
   .section { padding: 54px 0; }
   .top-strip { font-size: 0.74rem; padding: 6px 0; }
   .top-strip-inner { justify-content: center; text-align: center; gap: 6px; }
-  .top-strip-left { justify-content: center; flex-wrap: wrap; gap: 6px; }
+  .top-strip-left { justify-content: center; flex-wrap: nowrap; align-items: center; gap: 7px; }
   .brand { font-size: 1.12rem; gap: 7px; }
   .brand-mark { width: 32px; height: 32px; border-radius: 9px; }
   .nav-actions { gap: 5px; }
@@ -2788,6 +2787,442 @@ button {
 .sug-card-head .tag {
   flex-shrink: 0;
   white-space: nowrap;
+}
+
+/* ==========================================================================
+   Professional Polish Pack: Scroll Progress, Hero Quick Search, Ctrl+K
+   Command Palette, Tabular Numerals, Back-to-Top & Mobile App Bottom Dock
+   ========================================================================== */
+
+/* Crisp numeric alignment across KPIs, prices, and forecasts */
+.hw-temp,
+.hw-metric strong,
+.hero-stat strong,
+.crop-price,
+.profit-banner strong,
+.profit-roi,
+.kpi-box strong,
+.mandi-table td:nth-child(2),
+.mandi-table td:nth-child(4),
+.sug-mandi-price strong,
+.forecast-temp {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scroll Progress Hairline under Sticky Header */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+  z-index: 905;
+  transition: transform 0.08s linear;
+}
+
+/* Header Quick Finder Icon */
+.cmd-trigger-btn {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+/* Hero Quick Search & Popular Chips */
+.hero-search-wrap {
+  position: relative;
+  max-width: 560px;
+  margin-bottom: 28px;
+}
+
+.hero-search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #16241B;
+  border-radius: var(--r-pill);
+  padding: 6px 10px 6px 18px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  transition: box-shadow 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.hero-search-box:focus-within {
+  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.34), 0 0 0 4px rgba(244, 192, 110, 0.42);
+  transform: translateY(-1px);
+}
+
+.hero-search-ico {
+  font-size: 0.96rem;
+  opacity: 0.72;
+  flex-shrink: 0;
+}
+
+.hero-search-box input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  padding: 9px 4px;
+  font-size: 0.94rem;
+  color: #16241B;
+  outline: none;
+}
+
+.hero-search-box input::placeholder {
+  color: #5C6F62;
+}
+
+.hero-kbd {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #4C5F52;
+  background: #ECEAE1;
+  border: 1px solid rgba(22, 36, 27, 0.14);
+  border-radius: 7px;
+  padding: 4px 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.hero-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 11px;
+  font-size: 0.78rem;
+  color: rgba(244, 247, 242, 0.8);
+}
+
+.hero-quick-chips button {
+  padding: 4px 11px;
+  border-radius: var(--r-pill);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(6px);
+  transition: background 0.18s var(--ease), transform 0.18s var(--ease);
+}
+
+.hero-quick-chips button:hover {
+  background: rgba(244, 192, 110, 0.92);
+  color: #142B1F;
+  border-color: #F4C06E;
+  transform: translateY(-1px);
+}
+
+.hero-search-results {
+  position: absolute;
+  top: 56px;
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  display: none;
+  z-index: 40;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.hero-search-results.open {
+  display: block;
+}
+
+.hsr-item {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s var(--ease);
+}
+
+.hsr-item:last-child { border-bottom: none; }
+.hsr-item:hover { background: var(--primary-soft); }
+.hsr-item strong { font-size: 0.92rem; color: var(--ink); }
+.hsr-item span { font-size: 0.78rem; color: var(--ink-subtle); }
+
+/* Elevated Card Sheen & Subtle Polish */
+.crop-card,
+.fert-card,
+.scheme-card,
+.sug-card,
+.climate-card,
+.panel-card {
+  transition: transform 0.24s var(--ease), box-shadow 0.24s var(--ease), border-color 0.24s var(--ease);
+}
+
+.sug-card:hover,
+.climate-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-sm);
+  border-color: var(--border-strong);
+}
+
+.sug-content.is-switching {
+  animation: sugFadeIn 0.26s var(--ease);
+}
+
+@keyframes sugFadeIn {
+  from { opacity: 0.4; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-weather-card {
+  transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
+}
+
+.hero-weather-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.34);
+}
+
+/* Profit Planner Action Row */
+.planner-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Command Palette (Ctrl+K) */
+.cmd-backdrop {
+  align-items: flex-start;
+  padding-top: min(14vh, 110px);
+}
+
+.cmd-modal {
+  width: min(100%, 600px);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.32);
+  overflow: hidden;
+  transform: scale(0.97) translateY(-8px);
+  transition: transform 0.2s var(--ease);
+}
+
+.cmd-backdrop.open .cmd-modal {
+  transform: scale(1) translateY(0);
+}
+
+.cmd-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-tint);
+}
+
+.cmd-ico { font-size: 1.05rem; opacity: 0.7; }
+
+.cmd-head input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font-size: 0.98rem;
+  color: var(--ink);
+  outline: none;
+  padding: 6px 2px;
+}
+
+.cmd-esc {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-subtle);
+}
+
+.cmd-results {
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.cmd-group-label {
+  font-size: 0.69rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-subtle);
+  padding: 8px 12px 4px;
+}
+
+.cmd-item {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  text-align: left;
+  transition: background 0.14s var(--ease);
+}
+
+.cmd-item:hover,
+.cmd-item:focus-visible {
+  background: var(--primary-soft);
+  color: var(--primary);
+  outline: none;
+}
+
+.cmd-item strong {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.cmd-item small {
+  font-size: 0.76rem;
+  color: var(--ink-subtle);
+}
+
+.cmd-item-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 3px 9px;
+  border-radius: var(--r-pill);
+  white-space: nowrap;
+}
+
+/* Floating Back-to-Top Button */
+.back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 26px rgba(30, 77, 54, 0.34);
+  opacity: 0;
+  transform: translateY(14px) scale(0.92);
+  pointer-events: none;
+  z-index: 860;
+  transition: opacity 0.22s var(--ease), transform 0.22s var(--ease), background 0.18s var(--ease);
+}
+
+[data-theme="dark"] .back-to-top {
+  color: #0D1812;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.back-to-top:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+/* Native App-Style Sticky Mobile Bottom Navigation */
+.mobile-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  body {
+    padding-bottom: 66px;
+  }
+  .hero-kbd {
+    display: none;
+  }
+  .cmd-trigger-btn {
+    display: none;
+  }
+  .back-to-top {
+    right: 14px;
+    bottom: 78px;
+    width: 40px;
+    height: 40px;
+  }
+  .toast {
+    bottom: 78px;
+  }
+  .mobile-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 870;
+    background: rgba(250, 248, 242, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border-strong);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -6px 24px rgba(18, 34, 24, 0.08);
+  }
+  [data-theme="dark"] .mobile-bottom-nav {
+    background: rgba(14, 23, 18, 0.94);
+  }
+  .mobile-bottom-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 4px 2px;
+    border-radius: var(--r-xs);
+    color: var(--ink-muted);
+    font-weight: 700;
+    font-size: 0.68rem;
+    transition: color 0.16s var(--ease), background 0.16s var(--ease);
+  }
+  .mobile-bottom-nav a span {
+    font-size: 1.05rem;
+    line-height: 1;
+  }
+  .mobile-bottom-nav a.active {
+    color: var(--primary);
+    background: var(--primary-soft);
+  }
+}
+
+/* Polished Print Styles for Crop Advisory & Profit Plan */
+@media print {
+  .mobile-bottom-nav,
+  .back-to-top,
+  .scroll-progress,
+  .sug-header-actions,
+  .sug-picker,
+  .sug-hero-actions,
+  .sug-mandi-links,
+  .planner-actions-row {
+    display: none !important;
+  }
+  body {
+    padding-bottom: 0 !important;
+  }
 }
 
 .sug-card-head h4 {

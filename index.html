@@ -67,6 +67,9 @@
       </nav>
 
       <div class="nav-actions">
+        <button class="icon-btn cmd-trigger-btn" id="openCmdBtn" type="button" aria-label="Quick search (Ctrl+K)" title="Quick search (Ctrl+K)">
+          <span aria-hidden="true">⌕</span>
+        </button>
         <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language between English and Marathi" title="Switch EN / मराठी">
           <span id="langLabel">मराठी</span>
         </button>
@@ -83,6 +86,7 @@
         </button>
       </div>
     </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   </header>
 
   <!-- Mobile Navigation Drawer -->
@@ -112,8 +116,25 @@
             Your all-in-one agricultural knowledge hub — detailed crop playbooks, a smart profit &amp; input planner, 12-month seasonal calendar, live weather &amp; mandi awareness, government schemes, and instant pest support.
           </p>
           <div class="hero-actions">
-            <a href="#crops" class="btn btn-accent" data-i18n="heroCtaPrimary">Explore Crop Guides</a>
+            <a href="#suggestions" class="btn btn-accent" data-i18n="heroCtaPrimary">Explore Crop Advisory</a>
             <a href="#planner" class="btn hero-btn-outline" data-i18n="heroCtaSecondary">Estimate Crop Profit</a>
+          </div>
+
+          <div class="hero-search-wrap" role="search">
+            <div class="hero-search-box">
+              <span class="hero-search-ico" aria-hidden="true">🔍</span>
+              <input type="search" id="heroQuickSearch" placeholder="Search crop (Onion, Wheat, Grapes)..." aria-label="Quick search crop advisory" autocomplete="off" />
+              <kbd class="hero-kbd" aria-hidden="true">Ctrl K</kbd>
+            </div>
+            <div class="hero-quick-chips" aria-label="Popular crops">
+              <span>Popular:</span>
+              <button type="button" data-hero-crop="onion">Onion</button>
+              <button type="button" data-hero-crop="pomegranate">Pomegranate</button>
+              <button type="button" data-hero-crop="wheat">Wheat</button>
+              <button type="button" data-hero-crop="grapes">Grapes</button>
+              <button type="button" data-hero-crop="tomato">Tomato</button>
+            </div>
+            <div class="hero-search-results" id="heroSearchResults" role="listbox"></div>
           </div>
 
           <div class="hero-stats">
@@ -392,6 +413,11 @@
 
             <div class="planner-note" id="outCompatibility">
               Select parameters to see soil match and irrigation advice.
+            </div>
+
+            <div class="planner-actions-row">
+              <button type="button" class="btn btn-primary btn-sm" id="copyPlanBtn">📋 Copy Estimate</button>
+              <button type="button" class="btn btn-outline btn-sm" id="plannerSuggestBtn">View Crop Advisory →</button>
             </div>
           </div>
         </div>
@@ -761,6 +787,30 @@
 
   <!-- Global Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Quick Finder Command Palette (Ctrl+K) -->
+  <div class="modal-backdrop cmd-backdrop" id="cmdModalBackdrop" role="dialog" aria-modal="true" aria-label="Quick Search AgriVision">
+    <div class="cmd-modal">
+      <div class="cmd-head">
+        <span class="cmd-ico" aria-hidden="true">🔍</span>
+        <input type="search" id="cmdInput" placeholder="Search crops, sections, schemes (e.g. Onion, Mandi, PM-KISAN)..." autocomplete="off" />
+        <button type="button" class="cmd-esc" id="closeCmdBtn" aria-label="Close quick search">ESC</button>
+      </div>
+      <div class="cmd-results" id="cmdResults" role="listbox"></div>
+    </div>
+  </div>
+
+  <!-- Floating Back-to-Top Button -->
+  <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Scroll back to top" title="Back to top">↑</button>
+
+  <!-- Native App-Style Sticky Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Quick Mobile Navigation">
+    <a href="#crops" data-bnav="crops"><span aria-hidden="true">🌱</span><small>Crops</small></a>
+    <a href="#suggestions" data-bnav="suggestions"><span aria-hidden="true">💡</span><small>Suggest</small></a>
+    <a href="#planner" data-bnav="planner"><span aria-hidden="true">📊</span><small>Profit</small></a>
+    <a href="#market" data-bnav="market"><span aria-hidden="true">📈</span><small>Mandi</small></a>
+    <a href="#support" data-bnav="support"><span aria-hidden="true">📞</span><small>Support</small></a>
+  </nav>
 
   <!-- Pinned Supabase JS v2 CDN + Dedicated Project Config -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>

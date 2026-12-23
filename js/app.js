@@ -578,6 +578,7 @@
             </div>
             <div class="sug-hero-actions">
               <button type="button" class="btn btn-primary btn-sm" id="sugPlanProfitBtn">Plan Profit →</button>
+              <button type="button" class="btn btn-outline btn-sm" id="sugPrintBtn">🖨️ Print</button>
               <button type="button" class="btn btn-outline btn-sm" id="sugSaveCropBtn">${isSaved ? '★ Saved' : '☆ Save'}</button>
             </div>
           </div>
@@ -692,6 +693,13 @@
       });
     }
 
+    const printSugBtn = document.getElementById('sugPrintBtn');
+    if (printSugBtn) {
+      printSugBtn.addEventListener('click', () => {
+        window.print();
+      });
+    }
+
     const saveBtn = document.getElementById('sugSaveCropBtn');
     if (saveBtn) {
       saveBtn.addEventListener('click', () => {
@@ -718,6 +726,12 @@
     state.selectedSuggestionId = cropId;
     renderSuggestionPicker();
     renderSuggestionDetail();
+    const content = document.getElementById('suggestionContent');
+    if (content) {
+      content.classList.remove('is-switching');
+      void content.offsetWidth;
+      content.classList.add('is-switching');
+    }
     if (shouldScroll) {
       const sec = document.getElementById('suggestions');
       if (sec) sec.scrollIntoView({ behavior: 'smooth' });
@@ -915,10 +929,235 @@
 
   // ---------- Event Wiring ----------
   function bindEvents() {
-    // Sticky header shadow
-    window.addEventListener('scroll', () => {
-      document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY > 12);
-    }, { passive: true });
+    // Sticky header shadow, scroll progress hairline, back-to-top & ScrollSpy
+    const progressEl = document.getElementById('scrollProgress');
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    const spySections = ['crops', 'suggestions', 'fertilizers', 'planner', 'calendar', 'market', 'schemes', 'support'];
+    const updateScrollUI = () => {
+      const sy = window.scrollY;
+      document.getElementById('siteHeader').classList.toggle('scrolled', sy > 12);
+      if (progressEl) {
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        progressEl.style.transform = `scaleX(${Math.min(1, Math.max(0, sy / maxScroll)).toFixed(4)})`;
+      }
+      if (backToTopBtn) {
+        backToTopBtn.classList.toggle('show', sy > 520);
+      }
+      let currentId = '';
+      for (const id of spySections) {
+        const sec = document.getElementById(id);
+        if (sec && sec.getBoundingClientRect().top <= 160) {
+          currentId = id;
+        }
+      }
+      document.querySelectorAll('.nav-links a').forEach((a) => {
+        a.classList.toggle('active', currentId && a.getAttribute('href') === `#${currentId}`);
+      });
+      document.querySelectorAll('.mobile-bottom-nav a').forEach((a) => {
+        a.classList.toggle('active', currentId && a.dataset.bnav === currentId);
+      });
+    };
+    window.addEventListener('scroll', updateScrollUI, { passive: true });
+    updateScrollUI();
+
+    if (backToTopBtn) {
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    // Hero Quick Search & Popular Crop Chips
+    const heroInput = document.getElementById('heroQuickSearch');
+    const heroResults = document.getElementById('heroSearchResults');
+    const renderHeroResults = (raw) => {
+      if (!heroResults) return;
+      const q = (raw || '').trim().toLowerCase();
+      if (!q) {
+        heroResults.classList.remove('open');
+        heroResults.innerHTML = '';
+        return;
+      }
+      const matches = DATA.crops.filter((c) =>
+        c.name.toLowerCase().includes(q) ||
+        c.localName.toLowerCase().includes(q) ||
+        c.season.toLowerCase().includes(q)
+      );
+      if (!matches.length) {
+        heroResults.innerHTML = `<div class="hsr-item"><div><strong>No matching crop</strong><span>Try Onion, Wheat, Tomato, Grapes, Bajra...</span></div></div>`;
+      } else {
+        heroResults.innerHTML = matches.map((c) => `
+          <button type="button" class="hsr-item" data-jump-crop="${c.id}">
+            <div>
+              <strong>${c.name}</strong>
+              <span style="display:block">${c.localName} • ${c.season}</span>
+            </div>
+            <span class="cmd-item-badge">Open Advisory →</span>
+          </button>`).join('');
+      }
+      heroResults.classList.add('open');
+    };
+    if (heroInput && heroResults) {
+      heroInput.addEventListener('input', (e) => renderHeroResults(e.target.value));
+      heroInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          const first = heroResults.querySelector('[data-jump-crop]');
+          if (first) {
+            e.preventDefault();
+            selectSuggestionCrop(first.dataset.jumpCrop, true);
+            heroResults.classList.remove('open');
+            heroInput.value = '';
+          }
+        } else if (e.key === 'Escape') {
+          heroResults.classList.remove('open');
+        }
+      });
+      heroResults.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-jump-crop]');
+        if (!btn) return;
+        selectSuggestionCrop(btn.dataset.jumpCrop, true);
+        heroResults.classList.remove('open');
+        heroInput.value = '';
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.hero-search-wrap')) heroResults.classList.remove('open');
+      });
+    }
+    document.querySelectorAll('[data-hero-crop]').forEach((btn) => {
+      btn.addEventListener('click', () => selectSuggestionCrop(btn.dataset.heroCrop, true));
+    });
+
+    // Profit Planner: Copy WhatsApp-ready estimate & jump to advisory
+    const copyPlanBtn = document.getElementById('copyPlanBtn');
+    if (copyPlanBtn) {
+      copyPlanBtn.addEventListener('click', async () => {
+        const crop = DATA.crops.find((c) => c.id === document.getElementById('plannerCrop').value) || DATA.crops[0];
+        const area = document.getElementById('plannerArea').value;
+        const unit = document.getElementById('plannerUnit').value;
+        const soil = document.getElementById('plannerSoil').selectedOptions[0].text;
+        const irrig = document.getElementById('plannerIrrigation').selectedOptions[0].text;
+        const summary = [
+          `AgriVision Profit Estimate — ${crop.name}`,
+          `Plot: ${area} ${unit} | ${soil}`,
+          `Irrigation: ${irrig}`,
+          `Expected Yield: ${document.getElementById('outYield').textContent}`,
+          `Seed Needed: ${document.getElementById('outSeed').textContent}`,
+          `Input Cost: ${document.getElementById('outCost').textContent}`,
+          `Gross Revenue: ${document.getElementById('outRevenue').textContent}`,
+          `Projected Net Profit: ${document.getElementById('outProfit').textContent} (${document.getElementById('outRoi').textContent})`,
+          `(Indicative estimate from AgriVision — verify local APMC rates before selling.)`
+        ].join('\n');
+        try {
+          await navigator.clipboard.writeText(summary);
+          showToast('✅ Profit estimate copied to clipboard!');
+        } catch {
+          showToast('Copy blocked — please select and copy from screen.');
+        }
+      });
+    }
+    const plannerSugBtn = document.getElementById('plannerSuggestBtn');
+    if (plannerSugBtn) {
+      plannerSugBtn.addEventListener('click', () => {
+        selectSuggestionCrop(document.getElementById('plannerCrop').value, true);
+      });
+    }
+
+    // Quick Finder Command Palette (Ctrl+K / Cmd+K)
+    const cmdBackdrop = document.getElementById('cmdModalBackdrop');
+    const cmdInput = document.getElementById('cmdInput');
+    const cmdResults = document.getElementById('cmdResults');
+    const cmdSections = [
+      { label: 'Crop Guides', desc: 'Filter all 9 regional crops', href: '#crops' },
+      { label: 'Crop Suggestion & Growing Guide', desc: 'How to grow, sowing, fertilizers, temp & live mandi', href: '#suggestions' },
+      { label: 'Fertilizer & Manure Guide', desc: 'NPK doses, organic inputs & prices', href: '#fertilizers' },
+      { label: 'Profit Estimator', desc: 'Calculate seed, input cost & net profit', href: '#planner' },
+      { label: '12-Month Farming Calendar', desc: 'Season-by-season monthly farm tasks', href: '#calendar' },
+      { label: 'Weather & Mandi Rates', desc: 'Live Open-Meteo & APMC sparklines', href: '#market' },
+      { label: 'Government Schemes', desc: 'PM-KISAN, PMFBY, MahaDBT & subsidies', href: '#schemes' },
+      { label: 'Support & Symptom Checker', desc: 'Diagnose issues & toll-free helplines', href: '#support' }
+    ];
+    const renderCmdResults = (raw) => {
+      if (!cmdResults) return;
+      const q = (raw || '').trim().toLowerCase();
+      const crops = DATA.crops.filter((c) => !q || c.name.toLowerCase().includes(q) || c.localName.toLowerCase().includes(q) || c.season.toLowerCase().includes(q));
+      const secs = cmdSections.filter((s) => !q || s.label.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q));
+      const schemes = DATA.schemes.filter((s) => !q || s.name.toLowerCase().includes(q) || s.benefit.toLowerCase().includes(q));
+      let html = '';
+      if (crops.length) {
+        html += `<div class="cmd-group-label">Crop Advisories</div>` + crops.slice(0, 6).map((c) => `
+          <button type="button" class="cmd-item" data-cmd-crop="${c.id}">
+            <div><strong>${c.name}</strong><small>${c.localName} • ${c.sowingWindow.split('/')[0].trim()}</small></div>
+            <span class="cmd-item-badge">${c.season}</span>
+          </button>`).join('');
+      }
+      if (secs.length) {
+        html += `<div class="cmd-group-label">Portal Sections</div>` + secs.map((s) => `
+          <button type="button" class="cmd-item" data-cmd-href="${s.href}">
+            <div><strong>${s.label}</strong><small>${s.desc}</small></div>
+            <span class="cmd-item-badge">Jump →</span>
+          </button>`).join('');
+      }
+      if (schemes.length) {
+        html += `<div class="cmd-group-label">Govt Schemes</div>` + schemes.slice(0, 4).map((s) => `
+          <button type="button" class="cmd-item" data-cmd-href="#schemes">
+            <div><strong>${s.name}</strong><small>${s.benefit}</small></div>
+            <span class="cmd-item-badge">${s.scope}</span>
+          </button>`).join('');
+      }
+      const safeRaw = raw.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      cmdResults.innerHTML = html || `<div class="cmd-group-label">No results found for “${safeRaw}”.</div>`;
+    };
+    const openCmd = () => {
+      if (!cmdBackdrop) return;
+      cmdBackdrop.classList.add('open');
+      document.body.classList.add('modal-open');
+      renderCmdResults('');
+      if (cmdInput) {
+        cmdInput.value = '';
+        setTimeout(() => cmdInput.focus(), 40);
+      }
+    };
+    const closeCmd = () => {
+      if (!cmdBackdrop) return;
+      cmdBackdrop.classList.remove('open');
+      document.body.classList.remove('modal-open');
+    };
+    const openCmdBtn = document.getElementById('openCmdBtn');
+    const closeCmdBtn = document.getElementById('closeCmdBtn');
+    if (openCmdBtn) openCmdBtn.addEventListener('click', openCmd);
+    if (closeCmdBtn) closeCmdBtn.addEventListener('click', closeCmd);
+    if (cmdBackdrop) {
+      cmdBackdrop.addEventListener('click', (e) => {
+        if (e.target === cmdBackdrop) closeCmd();
+      });
+    }
+    if (cmdInput) {
+      cmdInput.addEventListener('input', (e) => renderCmdResults(e.target.value));
+    }
+    if (cmdResults) {
+      cmdResults.addEventListener('click', (e) => {
+        const cropBtn = e.target.closest('[data-cmd-crop]');
+        if (cropBtn) {
+          closeCmd();
+          selectSuggestionCrop(cropBtn.dataset.cmdCrop, true);
+          return;
+        }
+        const hrefBtn = e.target.closest('[data-cmd-href]');
+        if (hrefBtn) {
+          closeCmd();
+          const target = document.querySelector(hrefBtn.dataset.cmdHref);
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (cmdBackdrop && cmdBackdrop.classList.contains('open')) closeCmd();
+        else openCmd();
+      } else if (e.key === 'Escape' && cmdBackdrop && cmdBackdrop.classList.contains('open')) {
+        closeCmd();
+      }
+    });
 
     // Theme & Language toggles
     document.getElementById('themeToggle').addEventListener('click', () => {
