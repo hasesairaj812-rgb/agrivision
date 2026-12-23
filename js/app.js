@@ -25,6 +25,10 @@
     mandiFilter: 'All',
     schemeFilter: 'all',
     selectedMonthIdx: new Date().getMonth(),
+    selectedSuggestionId: 'onion',
+    latestWeather: null,
+    mandiSourceLabel: '● Reference Rates',
+    mandiIsLive: false,
     savedCrops: loadArray(STORAGE_KEYS.savedCrops),
     savedSchemes: loadArray(STORAGE_KEYS.savedSchemes)
   };
@@ -227,6 +231,7 @@
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px">
           <button type="button" class="btn btn-primary" id="modalPlanBtn">Estimate Profit for ${crop.name}</button>
+          <button type="button" class="btn btn-accent" id="modalSuggestBtn">View Full Advisory</button>
           <button type="button" class="btn btn-outline" id="modalSaveBtn">
             ${state.savedCrops.includes(crop.id) ? '★ Saved in Farm Plan' : '☆ Save to Farm Plan'}
           </button>
@@ -245,6 +250,14 @@
       updatePlanner();
       document.getElementById('planner').scrollIntoView({ behavior: 'smooth' });
     });
+
+    const modalSugBtn = document.getElementById('modalSuggestBtn');
+    if (modalSugBtn) {
+      modalSugBtn.addEventListener('click', () => {
+        closeModal();
+        selectSuggestionCrop(crop.id, true);
+      });
+    }
 
     document.getElementById('modalSaveBtn').addEventListener('click', (e) => {
       toggleSavedCrop(crop.id);
@@ -431,10 +444,283 @@
         advisory,
         forecast
       });
+      state.latestWeather = {
+        temp: cur.temperature_2m,
+        humidity: cur.relative_humidity_2m,
+        wind,
+        rainProb,
+        condition: curInfo.label,
+        source: 'Live · Open-Meteo'
+      };
+      renderSuggestionDetail();
       showToast('✅ Updated with live Sangamner weather!');
     } catch {
       renderWeatherUI(DATA.weatherFallback);
       showToast('Offline/blocked — showing indicative Sangamner averages.');
+    }
+  }
+
+  // ---------- Crop Suggestion & Smart Advisory Section ----------
+  function findMandiMatch(mandiKey) {
+    if (!mandiKey) return null;
+    const key = mandiKey.toLowerCase();
+    return DATA.mandiRates.find((r) => r.crop.toLowerCase().includes(key)) || null;
+  }
+
+  function renderSuggestionPicker() {
+    const pills = document.getElementById('sugCropPills');
+    const sel = document.getElementById('sugCropSelect');
+    if (!pills || !sel) return;
+    const nowMonth = new Date().getMonth();
+    const suggestions = DATA.cropSuggestions || {};
+
+    pills.innerHTML = DATA.crops.map((c) => {
+      const sug = suggestions[c.id];
+      const isNow = sug && Array.isArray(sug.idealMonths) && sug.idealMonths.includes(nowMonth);
+      const isActive = c.id === state.selectedSuggestionId;
+      return `
+        <button type="button" role="tab" aria-selected="${isActive}" class="sug-pill ${isActive ? 'active' : ''}" data-sug-crop="${c.id}">
+          ${isNow ? '<span class="sug-pill-star" aria-label="Good to sow this month">★</span>' : ''}
+          <span>${c.name.replace(' (Red)', '').replace('Pearl Millet (Bajra)', 'Bajra')}</span>
+        </button>`;
+    }).join('');
+
+    sel.innerHTML = DATA.crops.map((c) => {
+      const sug = suggestions[c.id];
+      const isNow = sug && Array.isArray(sug.idealMonths) && sug.idealMonths.includes(nowMonth);
+      return `<option value="${c.id}" ${c.id === state.selectedSuggestionId ? 'selected' : ''}>${isNow ? '★ ' : ''}${c.name} — ${c.localName}</option>`;
+    }).join('');
+  }
+
+  function renderSuggestionDetail() {
+    const container = document.getElementById('suggestionContent');
+    if (!container) return;
+    const crop = DATA.crops.find((c) => c.id === state.selectedSuggestionId) || DATA.crops[0];
+    const sug = (DATA.cropSuggestions && DATA.cropSuggestions[crop.id]) || null;
+    if (!sug) return;
+
+    const statusBadge = document.getElementById('sugMandiStatus');
+    if (statusBadge) {
+      statusBadge.textContent = state.mandiSourceLabel;
+      statusBadge.classList.toggle('live', state.mandiIsLive);
+    }
+
+    const nowMonth = new Date().getMonth();
+    const monthName = (DATA.calendar[nowMonth] && DATA.calendar[nowMonth].month) || 'Now';
+    const isBestNow = Array.isArray(sug.idealMonths) && sug.idealMonths.includes(nowMonth);
+    const isSaved = state.savedCrops.includes(crop.id);
+
+    // Live temperature comparison against Sangamner weather (Open-Meteo or fallback)
+    const curTemp = state.latestWeather ? Math.round(state.latestWeather.temp) : DATA.weatherFallback.currentTemp;
+    const tempSource = state.latestWeather ? 'Live Open-Meteo' : 'Indicative avg';
+    let tempClass = 'ok';
+    let tempVerdict = `✅ Current Sangamner temp (${curTemp}°C, ${tempSource}) is inside the ideal ${sug.tempMinC}°–${sug.tempMaxC}°C range for ${crop.name}.`;
+    if (curTemp > sug.tempMaxC) {
+      tempClass = 'warm';
+      tempVerdict = `⚠️ Current Sangamner temp (${curTemp}°C, ${tempSource}) is above ${crop.name}'s ideal ${sug.tempMaxC}°C peak — apply morning drip & mulching to reduce heat stress.`;
+    } else if (curTemp < sug.tempMinC) {
+      tempClass = 'cool';
+      tempVerdict = `❄️ Current Sangamner temp (${curTemp}°C, ${tempSource}) is below ${crop.name}'s ideal ${sug.tempMinC}°C — monitor dew/cold nights and avoid evening watering.`;
+    }
+
+    // Live mandi lookup
+    const mandi = findMandiMatch(sug.mandiKey);
+    let mandiSignalCls = 'flat';
+    let mandiSignalText = '• Steady Market';
+    if (mandi) {
+      if (mandi.change > 0.5) {
+        mandiSignalCls = 'up';
+        mandiSignalText = `▲ +${mandi.change.toFixed(1)}% Rising — Good to Sell`;
+      } else if (mandi.change < -0.5) {
+        mandiSignalCls = 'down';
+        mandiSignalText = `▼ ${mandi.change.toFixed(1)}% Soft — Hold/Grade if Storable`;
+      } else {
+        mandiSignalCls = 'flat';
+        mandiSignalText = `• ${mandi.change >= 0 ? '+' : ''}${mandi.change.toFixed(1)}% Stable`;
+      }
+    }
+
+    const mandiBlockHtml = mandi ? `
+      <div class="sug-mandi-box">
+        <div class="sug-mandi-price">
+          <span>${state.mandiIsLive ? 'Live DB Modal Price' : 'Reference Modal Price'}</span>
+          <strong>₹${Number(mandi.price).toLocaleString('en-IN')} <small style="font-size:0.86rem;font-weight:600;color:var(--ink-muted)">/ qtl</small></strong>
+          <div class="sug-mandi-market">📍 ${mandi.market}</div>
+        </div>
+        <div class="sug-mandi-trend">
+          ${makeSparkline(mandi.trend, mandi.change)}
+          <span class="sug-signal ${mandiSignalCls}">${mandiSignalText}</span>
+        </div>
+      </div>` : `
+      <div class="sug-mandi-box">
+        <div class="sug-mandi-price">
+          <span>Indicative Mill / FRP Rate</span>
+          <strong>₹${Number(crop.marketPriceQ).toLocaleString('en-IN')} <small style="font-size:0.86rem;font-weight:600;color:var(--ink-muted)">/ qtl</small></strong>
+          <div class="sug-mandi-market">${sug.marketPriceNote || 'Cooperative mill / contract pricing.'}</div>
+        </div>
+        <span class="sug-signal flat">• Mill FRP</span>
+      </div>`;
+
+    container.innerHTML = `
+      <div class="sug-hero">
+        <div class="sug-hero-media">
+          <img src="${crop.image}" alt="${crop.name} field advisory" id="sugHeroImg" />
+          <div class="sug-hero-badges">
+            <span class="tag ${seasonTagClass(crop.season)}">${crop.season}</span>
+            ${isBestNow ? `<span class="sug-now-badge">★ Ideal in ${monthName}</span>` : ''}
+          </div>
+        </div>
+        <div class="sug-hero-body">
+          <div class="sug-hero-top">
+            <div>
+              <h3>${crop.name}</h3>
+              <div class="sug-hero-local">${crop.localName} • ${crop.shortDesc}</div>
+            </div>
+            <div class="sug-hero-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="sugPlanProfitBtn">Plan Profit →</button>
+              <button type="button" class="btn btn-outline btn-sm" id="sugSaveCropBtn">${isSaved ? '★ Saved' : '☆ Save'}</button>
+            </div>
+          </div>
+
+          <div class="sug-season-box">
+            <strong>Best Season &amp; Sowing Window:</strong> ${sug.bestSeason}
+          </div>
+
+          <div class="sug-quick-specs">
+            <div class="sug-spec">
+              <span>When to Sow</span>
+              <strong>${crop.sowingWindow}</strong>
+            </div>
+            <div class="sug-spec">
+              <span>Crop Duration</span>
+              <strong>${crop.durationDays}</strong>
+            </div>
+            <div class="sug-spec">
+              <span>Ideal Temp</span>
+              <strong>${sug.idealTempLabel}</strong>
+            </div>
+            <div class="sug-spec">
+              <span>Soil &amp; Water</span>
+              <strong>${crop.soil} • ${crop.waterNeed.split(' ')[0]}</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sug-grid">
+        <article class="sug-card">
+          <div class="sug-card-head">
+            <div>
+              <h4>🌱 How to Grow (Step-by-Step)</h4>
+              <p>Spacing: ${crop.spacing} • Seed rate: ${crop.seedPerAcreKg} kg/acre</p>
+            </div>
+          </div>
+          <ol class="sug-steps">
+            ${sug.howToGrow.map((step, i) => `
+              <li>
+                <span class="sug-step-num">${i + 1}</span>
+                <span>${step}</span>
+              </li>`).join('')}
+          </ol>
+        </article>
+
+        <article class="sug-card">
+          <div class="sug-card-head">
+            <div>
+              <h4>🧪 Recommended Fertilizers &amp; Schedule</h4>
+              <p>Baseline NPK: ${crop.npk}</p>
+            </div>
+            <a href="#fertilizers" class="btn btn-ghost btn-sm">Full NPK Guide →</a>
+          </div>
+          <div class="sug-fert-list">
+            ${sug.fertilizerSchedule.map((row) => `
+              <div class="sug-fert-row">
+                <span class="sug-fert-stage">${row.stage}</span>
+                <strong>${row.product}</strong>
+                <span>${row.dose}</span>
+              </div>`).join('')}
+          </div>
+        </article>
+
+        <article class="sug-card">
+          <div class="sug-card-head">
+            <div>
+              <h4>🌡️ How to Control Temperature &amp; Climate</h4>
+              <p>Target range: ${sug.tempMinC}° – ${sug.tempMaxC}°C</p>
+            </div>
+          </div>
+          <div class="sug-temp-status ${tempClass}">${tempVerdict}</div>
+          <ul class="sug-tips-list">
+            ${sug.tempControl.map((tip) => `<li>${tip}</li>`).join('')}
+          </ul>
+        </article>
+
+        <article class="sug-card">
+          <div class="sug-card-head">
+            <div>
+              <h4>📈 Current Market Conditions &amp; Live Mandi</h4>
+              <p>${sug.demandTag}</p>
+            </div>
+            <span class="tag tag-perennial">APMC</span>
+          </div>
+          ${mandiBlockHtml}
+          <p class="sug-market-insight">${sug.marketInsight}</p>
+          <div class="sug-mandi-links">
+            <button type="button" class="btn btn-primary btn-sm" id="sugInlineRefreshMandi">↻ Live Mandi Refresh</button>
+            <a href="https://enam.gov.in/web/dashboard/trade-data" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">e-NAM Live Rates ↗</a>
+            <a href="https://agmarknet.gov.in/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Agmarknet ↗</a>
+            <a href="#market" class="btn btn-ghost btn-sm">All Rates ↓</a>
+          </div>
+          <p class="sug-honest-note">“Live Mandi Refresh” syncs real-time rows from AgriVision’s Supabase <code>mandi_rates</code> table (updated by Admin). Always verify final auction prices on official e-NAM / Agmarknet portals before selling.</p>
+        </article>
+      </div>
+    `;
+
+    const sugImg = document.getElementById('sugHeroImg');
+    if (sugImg) {
+      sugImg.addEventListener('error', () => {
+        sugImg.src = makeFallbackSvg(crop.name, crop.season);
+      });
+    }
+
+    const planBtn = document.getElementById('sugPlanProfitBtn');
+    if (planBtn) {
+      planBtn.addEventListener('click', () => {
+        document.getElementById('plannerCrop').value = crop.id;
+        updatePlanner();
+        document.getElementById('planner').scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+
+    const saveBtn = document.getElementById('sugSaveCropBtn');
+    if (saveBtn) {
+      saveBtn.addEventListener('click', () => {
+        toggleSavedCrop(crop.id);
+        renderSuggestionDetail();
+      });
+    }
+
+    const inlineRefresh = document.getElementById('sugInlineRefreshMandi');
+    if (inlineRefresh) {
+      inlineRefresh.addEventListener('click', () => {
+        if (window.AGRIVISION_FETCH_LIVE_MANDI) {
+          window.AGRIVISION_FETCH_LIVE_MANDI();
+        } else {
+          renderMandi();
+          renderSuggestionDetail();
+          showToast('Showing local reference mandi rates (Supabase offline).');
+        }
+      });
+    }
+  }
+
+  function selectSuggestionCrop(cropId, shouldScroll = false) {
+    state.selectedSuggestionId = cropId;
+    renderSuggestionPicker();
+    renderSuggestionDetail();
+    if (shouldScroll) {
+      const sec = document.getElementById('suggestions');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth' });
     }
   }
 
@@ -581,6 +867,7 @@
     saveArray(STORAGE_KEYS.savedCrops, state.savedCrops);
     updateSavedCount();
     renderCrops();
+    renderSuggestionDetail();
   }
 
   function toggleSavedScheme(id) {
@@ -709,6 +996,38 @@
     document.getElementById('heroRefreshWeather').addEventListener('click', fetchLiveWeather);
     document.getElementById('marketRefreshWeather').addEventListener('click', fetchLiveWeather);
 
+    // Suggestion section crop picker & live action buttons
+    const sugPills = document.getElementById('sugCropPills');
+    if (sugPills) {
+      sugPills.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-sug-crop]');
+        if (!btn) return;
+        selectSuggestionCrop(btn.dataset.sugCrop, false);
+      });
+    }
+    const sugSelect = document.getElementById('sugCropSelect');
+    if (sugSelect) {
+      sugSelect.addEventListener('change', (e) => {
+        selectSuggestionCrop(e.target.value, false);
+      });
+    }
+    const sugWeatherBtn = document.getElementById('sugLiveWeatherBtn');
+    if (sugWeatherBtn) {
+      sugWeatherBtn.addEventListener('click', fetchLiveWeather);
+    }
+    const sugMandiBtn = document.getElementById('sugLiveMandiBtn');
+    if (sugMandiBtn) {
+      sugMandiBtn.addEventListener('click', () => {
+        if (window.AGRIVISION_FETCH_LIVE_MANDI) {
+          window.AGRIVISION_FETCH_LIVE_MANDI();
+        } else {
+          renderMandi();
+          renderSuggestionDetail();
+          showToast('Showing local reference mandi rates (Supabase offline).');
+        }
+      });
+    }
+
     // Mandi filter chips
     document.getElementById('mandiFilters').addEventListener('click', (e) => {
       const btn = e.target.closest('.chip');
@@ -811,6 +1130,8 @@
     }, { threshold: 0.05 });
     revealEls.forEach((el) => observer.observe(el));
     revealInView();
+    requestAnimationFrame(revealInView);
+    window.addEventListener('hashchange', () => setTimeout(revealInView, 80));
     window.addEventListener('scroll', revealInView, { passive: true });
 
     // Hero fallback safety
@@ -855,9 +1176,17 @@
   // ---------- Initialize Portal ----------
   function init() {
     window.AGRIVISION_REFRESH_MANDI = renderMandi;
+    window.AGRIVISION_REFRESH_SUGGESTIONS = (meta) => {
+      if (meta && typeof meta.label === 'string') state.mandiSourceLabel = meta.label;
+      if (meta && typeof meta.isLive === 'boolean') state.mandiIsLive = meta.isLive;
+      renderSuggestionPicker();
+      renderSuggestionDetail();
+    };
     window.AGRIVISION_TOAST = showToast;
     applyTheme(state.theme);
     renderCrops();
+    renderSuggestionPicker();
+    renderSuggestionDetail();
     initPlanner();
     renderCalendar();
     renderWeatherUI(DATA.weatherFallback);

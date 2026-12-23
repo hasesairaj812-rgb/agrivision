@@ -183,6 +183,10 @@
           trend: Array.isArray(r.trend) && r.trend.length >= 2 ? r.trend : [r.modal_price, r.modal_price]
         }));
         if (window.AGRIVISION_REFRESH_MANDI) window.AGRIVISION_REFRESH_MANDI();
+        const timeStr = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+        if (window.AGRIVISION_REFRESH_SUGGESTIONS) {
+          window.AGRIVISION_REFRESH_SUGGESTIONS({ isLive: true, label: `● Live Supabase · ${timeStr}` });
+        }
       }
 
       if (!cropRes.error && cropRes.data && cropRes.data.length) {
@@ -638,8 +642,66 @@
     });
   }
 
+  // ---------- Live Mandi Refresh (for Suggestions & Market sections) ----------
+  async function fetchLiveMandiRates() {
+    const headerBtn = document.getElementById('sugLiveMandiBtn');
+    const inlineBtn = document.getElementById('sugInlineRefreshMandi');
+    const setBtnsLoading = (loading) => {
+      [headerBtn, inlineBtn].forEach((b) => {
+        if (!b) return;
+        b.disabled = loading;
+        if (loading) {
+          b.dataset.origText = b.textContent;
+          b.textContent = 'Refreshing...';
+        } else if (b.dataset.origText) {
+          b.textContent = b.dataset.origText;
+        }
+      });
+    };
+
+    if (!sb) {
+      if (window.AGRIVISION_REFRESH_SUGGESTIONS) {
+        window.AGRIVISION_REFRESH_SUGGESTIONS({ isLive: false, label: '● Reference Rates (Offline)' });
+      }
+      if (window.AGRIVISION_TOAST) window.AGRIVISION_TOAST('Supabase offline — showing local reference mandi rates.');
+      return;
+    }
+
+    setBtnsLoading(true);
+    try {
+      const { data, error } = await sb.from('mandi_rates').select('*').order('id');
+      if (error || !data || !data.length) throw error || new Error('Empty mandi response');
+
+      cloud.mandiRows = data;
+      DATA.mandiRates = data.map((r) => ({
+        id: r.id,
+        crop: r.crop_name,
+        market: r.market,
+        category: r.category,
+        price: r.modal_price,
+        change: Number(r.change_pct),
+        trend: Array.isArray(r.trend) && r.trend.length >= 2 ? r.trend : [r.modal_price, r.modal_price]
+      }));
+      const timeStr = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+      if (window.AGRIVISION_REFRESH_MANDI) window.AGRIVISION_REFRESH_MANDI();
+      if (window.AGRIVISION_REFRESH_SUGGESTIONS) {
+        window.AGRIVISION_REFRESH_SUGGESTIONS({ isLive: true, label: `● Live Supabase · ${timeStr}` });
+      }
+      if (window.AGRIVISION_TOAST) window.AGRIVISION_TOAST(`✅ Live Mandi refreshed at ${timeStr}!`);
+    } catch (err) {
+      console.warn('AgriVision: Live mandi refresh failed.', err);
+      if (window.AGRIVISION_REFRESH_SUGGESTIONS) {
+        window.AGRIVISION_REFRESH_SUGGESTIONS({ isLive: false, label: '● Reference Rates (Fallback)' });
+      }
+      if (window.AGRIVISION_TOAST) window.AGRIVISION_TOAST('Could not reach live DB — showing reference rates.');
+    } finally {
+      setBtnsLoading(false);
+    }
+  }
+
   // ---------- Initialize ----------
   async function initCloud() {
+    window.AGRIVISION_FETCH_LIVE_MANDI = fetchLiveMandiRates;
     renderFertilizers();
     renderClimateZones();
     bindCloudEvents();

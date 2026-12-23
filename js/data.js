@@ -674,5 +674,270 @@ window.AGRIVISION_DATA = {
       soilType: 'Lateritic / red loamy', bestCrops: 'Sugarcane, Vegetables, Rice, Orchards',
       advisory: 'Higher rainfall supports lush biomass and perennial water recharge; prioritize fungal prevention and raised-bed drainage.'
     }
-  ]
+  ],
+
+  cropSuggestions: {
+    onion: {
+      bestSeason: 'Rabi (Oct – Dec transplanting) gives the highest bulb yield, best curing quality, and 5–6 months chawl storage life.',
+      idealMonths: [9, 10, 11, 5, 6],
+      tempMinC: 13,
+      tempMaxC: 24,
+      idealTempLabel: '13° – 24°C (bulb growth) • 25° – 30°C (curing)',
+      mandiKey: 'Onion',
+      demandTag: 'Strong Regional & Export Demand',
+      howToGrow: [
+        'Prepare raised beds (1.2 m wide) with 6–8 tonnes well-rotted FYM/acre and deep ploughing; ensure zero water stagnation.',
+        'Raise seedlings on shaded nursery beds for 40–45 days using 3.5 kg treated seed/acre (Trichoderma @ 4 g/kg).',
+        'Transplant healthy seedlings at 15 cm × 10 cm spacing; apply light drip or furrow irrigation right after transplanting.',
+        'Keep weeds controlled at 20–30 DAT and install 10–12 blue sticky traps/acre to stop early thrips damage.',
+        'Stop irrigation 15 days before harvest; lift bulbs once 50–70% tops droop and cure in shade for 7–10 days before storing.'
+      ],
+      fertilizerSchedule: [
+        { stage: 'Land Prep (Basal)', product: 'Vermicompost / FYM + SSP + Neem Cake', dose: '1.5 t FYM + 100 kg SSP + 100 kg Neem Cake/acre' },
+        { stage: 'Transplanting', product: 'NPK 10:26:26 + MOP (Sulphur boost)', dose: '50 kg 10:26:26 + 20 kg MOP/acre' },
+        { stage: '30 & 45 DAT (Top Dress)', product: 'Neem-Coated Urea (2 splits)', dose: '25 kg + 25 kg Urea/acre after irrigation' },
+        { stage: '60 DAT (Bulb Sizing)', product: 'Chelated Boron & Zinc Mix (foliar)', dose: '1 g/L cool morning spray (7–10 AM)' }
+      ],
+      tempControl: [
+        'Heat stress (>32°C): Switch drip to early morning (6–9 AM) and use light organic straw mulch to cool soil and avoid split bulbs.',
+        'Cold/Dew watch (<12°C): Avoid evening overhead watering; morning dew triggers purple blotch and thrips — monitor foliage daily.',
+        'Bulb bolting prevention: Do not stress young plants with prolonged dry spells followed by sudden heavy irrigation.',
+        'Post-harvest temperature: Cure harvested bulbs under ventilated shade (<30°C), never direct scorching midday sun.'
+      ],
+      marketInsight: 'Sangamner–Nashik red onion shows steady upward demand when supply from Kharif lots tightens. Graded dry bulbs stored in ventilated chawls earn significantly better rates than freshly dug wet lots.'
+    },
+    sugarcane: {
+      bestSeason: 'Pre-seasonal (Oct – Nov) & Suru (Jan – Feb) deliver the strongest cane weight and peak sucrose (brix) recovery.',
+      idealMonths: [0, 1, 9, 10],
+      tempMinC: 20,
+      tempMaxC: 35,
+      idealTempLabel: '24° – 32°C (growth) • 18° – 26°C (ripening)',
+      mandiKey: null,
+      marketPriceNote: 'Cooperative sugar mill FRP / seasonal crushing rate (indicative ₹315/qtl — confirm with Sangamner SSK mill).',
+      demandTag: 'Stable Mill FRP / Assured Offtake',
+      howToGrow: [
+        'Deep plough black cotton soil and open ridges/furrows at 120 cm spacing for paired-row drip irrigation.',
+        'Select disease-free 2-bud Co-86032 setts (~2,800 kg/acre) and treat with Carbendazim + Azotobacter before planting.',
+        'Plant setts horizontally in moist furrows, cover lightly with soil (3–4 cm), and maintain uniform moisture for 30 days.',
+        'Perform earthing-up at 90–120 days and detrashe dry lower leaves to reduce shoot borer and improve airflow.',
+        'Harvest at 12–14 months when hand refractometer shows 18–20° Brix; transport to the mill within 24 hours.'
+      ],
+      fertilizerSchedule: [
+        { stage: 'Planting (Basal)', product: 'Vermicompost / FYM + DAP + MOP', dose: '2 t FYM + 50 kg DAP + 30 kg MOP/acre' },
+        { stage: '45 Days (Tillering)', product: 'Neem-Coated Urea', dose: '45 kg Urea/acre via drip/soil placement' },
+        { stage: '90 Days (Earthing-up)', product: 'NPK 10:26:26 + Urea', dose: '50 kg 10:26:26 + 45 kg Urea/acre' },
+        { stage: '120–150 Days', product: 'MOP + Chelated Zinc/Iron', dose: '25 kg MOP + foliar micronutrients/acre' }
+      ],
+      tempControl: [
+        'Extreme heat (>38°C): Retain dry cane trash mulch (5 cm layer) between rows to cut evaporation by ~30% and cool roots.',
+        'Dry hot winds: Run short frequent drip cycles (morning/night) to prevent leaf rolling and stunted internodes.',
+        'Ripening coolness (14°–22°C nights): Reduce irrigation gradually 2–3 weeks before harvest to maximize sugar recovery.',
+        'Waterlogging stress: Clear inter-row drainage channels during heavy monsoon spells to prevent root hypoxia.'
+      ],
+      marketInsight: 'Sugarcane prices are anchored by government Fair & Remunerative Price (FRP) linked to sugar recovery percentage rather than daily APMC auctions. Higher brix (>19°) and timely crushing minimize weight loss.'
+    },
+    pomegranate: {
+      bestSeason: 'Ambia (Jan–Feb) or Mrig (Jun–Jul) bahar regulation; plantation establishes best in Jun – Aug monsoon onset.',
+      idealMonths: [0, 1, 5, 6, 7],
+      tempMinC: 18,
+      tempMaxC: 35,
+      idealTempLabel: '22° – 35°C (fruiting) • Dry climate prevents blight',
+      mandiKey: 'Pomegranate',
+      demandTag: 'High Value & Export Grade',
+      howToGrow: [
+        'Dig 60 × 60 × 60 cm pits at 4.5 m × 3.0 m spacing; fill with topsoil, 15 kg FYM, 1 kg SSP, and 1 kg neem cake.',
+        'Plant certified tissue-culture Bhagwa saplings and stake firmly with dual-line drip emitters placed 30 cm from stem.',
+        'Shape young trees into 3–4 strong main stems during the first year; remove low water shoots regularly.',
+        'During bahar stress, withhold water carefully for 25–35 days (soil type dependent), then apply basal manure and prune light twigs.',
+        'Bag developing fruits or install pheromone traps against borer; harvest at glossy deep-red rind with metallic tap sound.'
+      ],
+      fertilizerSchedule: [
+        { stage: 'Bahar Start (Basal)', product: 'Vermicompost + Neem Seed Cake + SSP', dose: '15 kg FYM + 1 kg Neem Cake + 250 g SSP/tree' },
+        { stage: 'Flowering / Fruit Set', product: 'NPK 10:26:26 + Boron/Zinc', dose: 'Fertigation + Solubor 1 g/L morning spray' },
+        { stage: 'Fruit Development', product: 'MOP (Potash) + Calcium Nitrate', dose: 'Split drip doses for ruby color & rind strength' },
+        { stage: 'Post-Harvest Rest', product: 'Neem-Coated Urea (light dose)', dose: 'Helps rebuild carbohydrate reserves for next bahar' }
+      ],
+      tempControl: [
+        'Sunburn (>38°C): Use 35% green/white shade-net drapes on west-facing canopies or apply kaolin clay spray on exposed fruit.',
+        'Fruit cracking protection: Keep soil moisture strictly uniform via daily drip — never swing from bone-dry to flooded.',
+        'High humidity / blight control: Prune interior crossed twigs for sunlight penetration; avoid high-pressure misting.',
+        'Frost/cold snap (<10°C): Irrigate lightly during cold mornings and mulch root basins with dried leaves.'
+      ],
+      marketInsight: 'Bhagwa pomegranate commands premium export and metro rates for clean, crack-free fruits above 250–300 g. Consistent size grading and spotless skin yield the biggest price jump at Ahilyanagar and Nashik APMCs.'
+    },
+    wheat: {
+      bestSeason: 'Rabi (Nov 1 – Dec 15) is the prime window; sowing before Dec 15 avoids March heat during grain filling.',
+      idealMonths: [10, 11],
+      tempMinC: 10,
+      tempMaxC: 25,
+      idealTempLabel: '10° – 15°C (germination) • 18° – 25°C (grain fill)',
+      mandiKey: 'Wheat',
+      demandTag: 'Steady MSP-Backed Demand',
+      howToGrow: [
+        'Pulverize heavy black or clay-loam soil and apply basal FYM/compost; ensure fine, level seedbed.',
+        'Sow rust-resistant Lokwan / HD-2967 / Phule Samadhan seed at 42 kg/acre in 22.5 cm rows, 4–5 cm deep.',
+        'Give critical Crown Root Initiation (CRI) irrigation at Day 21, followed by tillering, jointing, flowering, and dough stages (5–6 total).',
+        'Control broad-leaf weeds at 25–30 DAS and monitor earheads for aphids and yellow/brown rust pustules.',
+        'Harvest promptly when stalks turn golden and grain tests hard (~12–14% moisture) to prevent shattering.'
+      ],
+      fertilizerSchedule: [
+        { stage: 'At Sowing (Basal)', product: 'DAP + MOP + Vermicompost', dose: '50 kg DAP + 25 kg MOP/acre drilled beside seed' },
+        { stage: 'Day 21 (CRI Stage)', product: 'Neem-Coated Urea (1st split)', dose: '35 kg Urea/acre right after first irrigation' },
+        { stage: 'Day 45 (Tillering)', product: 'Neem-Coated Urea (2nd split)', dose: '30 kg Urea/acre for strong earhead count' },
+        { stage: 'Booting / If Yellowing', product: 'Chelated Zinc Mix (foliar)', dose: '0.5% foliar spray in early morning' }
+      ],
+      tempControl: [
+        'Terminal heat (>30°C in Feb–Mar): Give one light irrigation during milk/dough stage to cool canopy and avoid shriveled grain.',
+        'Avoid late sowing: Delayed December sowing exposes grain filling to hot March winds, cutting yield by 15–20%.',
+        'Cold wave / morning fog: Schedule light midday irrigation rather than evening watering to buffer leaf temperature.',
+        'Hot-wind lodging prevention: Do not over-apply Nitrogen which makes stalks overly tall and prone to lodging.'
+      ],
+      marketInsight: 'Lokwan wheat stays resilient near government MSP benchmarks with low volatility. Storing clean, sun-dried grain (below 12% moisture) protects value against post-harvest market dips.'
+    },
+    tomato: {
+      bestSeason: 'Rabi (Oct – Nov) & early Kharif (Jun – Jul) offer the best balance of fruit setting, virus control, and mandi margins.',
+      idealMonths: [1, 5, 6, 9, 10],
+      tempMinC: 18,
+      tempMaxC: 29,
+      idealTempLabel: '20° – 27°C (day) • 15° – 20°C (night for fruit set)',
+      mandiKey: 'Tomato',
+      demandTag: 'Volatile — High Timing Reward',
+      howToGrow: [
+        'Prepare raised beds with silver-black plastic mulch and drip lines to conserve water and curb weeds.',
+        'Raise hybrid seedlings inside insect-proof net houses (25–28 days) to block early whitefly leaf curl virus.',
+        'Transplant at 90 cm × 45 cm spacing during cool late afternoon; install bamboo staking / trellis strings by Day 25.',
+        'Place 15 yellow sticky traps/acre and prune lower leaves touching soil to stop early/late blight splash.',
+        'Harvest at breaker-pink stage for distant APMC transport, or firm red for immediate local markets.'
+      ],
+      fertilizerSchedule: [
+        { stage: 'Bed Prep (Basal)', product: 'Vermicompost + Neem Cake + 10:26:26', dose: '2 t FYM + 100 kg Neem Cake + 60 kg 10:26:26/acre' },
+        { stage: '15–30 DAT (Growth)', product: 'Neem-Coated Urea (via drip)', dose: '20–25 kg Urea/acre split weekly' },
+        { stage: 'Flowering / Fruit Set', product: 'Chelated Boron & Zinc + Calcium', dose: '1 g/L foliar spray to prevent blossom-end rot' },
+        { stage: 'Fruit Sizing', product: 'MOP / Water-soluble Potash', dose: '25 kg MOP/acre split fertigation for firmness' }
+      ],
+      tempControl: [
+        'Heat stress (>34°C): High daytime heat causes blossom drop — run 35% white shade-net strips and irrigate at dawn.',
+        'Root-zone cooling: Silver-black mulch reflects scorching rays and keeps soil temperature 3–4°C cooler.',
+        'Cold night (<12°C): Avoid overhead splashing; fogging/row covers protect tender winter blossoms from chill injury.',
+        'Airflow management: Tie vines vertically and space rows cleanly to keep humidity inside the canopy low.'
+      ],
+      marketInsight: 'Tomato prices fluctuate sharply week to week based on Narayangaon/Pune arrivals. Staggering planting dates and harvesting at firm breaker-pink stage lets farmers target better-paying distant mandis.'
+    },
+    grapes: {
+      bestSeason: 'October fruit pruning (for dry sunny ripening) gives crisp export-grade Thompson Seedless clusters; April is foundation pruning.',
+      idealMonths: [3, 9],
+      tempMinC: 15,
+      tempMaxC: 32,
+      idealTempLabel: '22° – 30°C (sizing) • Sunny dry days for Brix',
+      mandiKey: 'Grapes',
+      demandTag: 'Premium Export & Festive Demand',
+      howToGrow: [
+        'Establish well-drained medium black soil vineyard on Y-trellis or bower system at 2.4 m × 1.2 m spacing.',
+        'Complete April foundation pruning for strong fruiting canes, then regulate October fruit pruning for uniform bud burst.',
+        'Manage canopy thinning and bunch dipping systematically; install bird/hail protection nets where needed.',
+        'Maintain precise drip fertigation guided by petiole & soil tests; avoid excessive moisture during flowering.',
+        'Check berry sweetness with a refractometer (16–18° Brix) and harvest in cool morning hours to protect berry bloom.'
+      ],
+      fertilizerSchedule: [
+        { stage: 'Post-Pruning Basal', product: 'Vermicompost + Neem Cake + SSP', dose: '2 t FYM + 150 kg Neem Cake + 100 kg SSP/acre' },
+        { stage: 'Shoot & Canopy Growth', product: 'DAP / NPK 10:26:26 + Urea', dose: 'Petiole-test balanced split fertigation' },
+        { stage: 'Berry Sizing', product: 'Potassium (prefer SOP over MOP)', dose: 'Low-chloride Potash improves shine & shelf life' },
+        { stage: 'Flowering / Veraison', product: 'Chelated Boron & Zinc + Mg', dose: 'Foliar 1 g/L early morning for uniform berries' }
+      ],
+      tempControl: [
+        'Heat/sunburn (>36°C): Keep a healthy shade canopy over bunches or cover with paper sleeves/35% shade-net during ripening.',
+        'Fog & dew (<14°C): High morning dew spikes downy mildew — maintain airy canopies and preventive bio-fungicide schedules.',
+        'Cold wave protection: Run early morning drip during severe cold nights (below 8°C) to keep vine root zones insulated.',
+        'Low-humidity advantage: Sangamner–Nashik winter breezes naturally lower berry rot; avoid evening watering.'
+      ],
+      marketInsight: 'Export-grade seedless grapes with crisp uniform green berries and 17°+ Brix enjoy strong demand at Pimpalgaon/Nashik hubs. Harvest scheduling before peak glut weeks yields top returns.'
+    },
+    soybean: {
+      bestSeason: 'Kharif (Jun 15 – Jul 10) right after 75–100 mm cumulative monsoon rain ensures rapid, even germination.',
+      idealMonths: [5, 6],
+      tempMinC: 20,
+      tempMaxC: 32,
+      idealTempLabel: '24° – 30°C (vegetative) • Warm dry pod maturity',
+      mandiKey: 'Soybean',
+      demandTag: 'Strong Oilseed & Meal Demand',
+      howToGrow: [
+        'Prepare medium-to-heavy black soil with one deep plough and two harrowings; create open drainage furrows.',
+        'Treat certified JS-335 or Phule Kimaya seed (26 kg/acre) with Rhizobium + PSB + Trichoderma before sowing.',
+        'Sow at 45 cm × 5 cm spacing (3–4 cm depth) only after assured monsoon moisture (75–100 mm rain).',
+        'Keep plot weed-free for the first 35 days; install bird perches and pheromone traps to track girdle beetle/semilooper.',
+        'Harvest swiftly once 90% of pods turn yellow-brown to prevent costly field shattering losses.'
+      ],
+      fertilizerSchedule: [
+        { stage: 'At Sowing (Basal)', product: 'SSP (with Sulphur) + Vermicompost', dose: '100 kg SSP + 1 t FYM/acre (no heavy Urea needed)' },
+        { stage: 'Starter Dose', product: 'DAP (light starter)', dose: '25–30 kg DAP/acre drilled below seed' },
+        { stage: 'Pod Initiation', product: 'Chelated Boron & Zinc Mix', dose: '1 g/L foliar spray for higher pod fill' },
+        { stage: 'Stress Recovery', product: 'Light Potash foliar (if dry spell)', dose: 'Helps seed weight & oil percentage' }
+      ],
+      tempControl: [
+        'Monsoon dry spell (>35°C): One supplemental protective sprinkler/drip irrigation at flowering & pod-fill saves 25–35% yield.',
+        'Avoid over-heating bare soil: Retain crop residue mulch or sow timely so canopy shades soil quickly.',
+        'Excess humidity/rain: Clear dead furrows immediately — soybean roots suffocate in >48 hours of standing water.',
+        'Maturity dryness: Harvest early morning when slight dew softens pods to reduce shattering losses.'
+      ],
+      marketInsight: 'Soybean stays firmly supported by crushing mills and MSP procurement in Kopargaon & Ahilyanagar. Dry, clean grain (≤10% moisture) avoids heavy moisture deductions during peak October arrivals.'
+    },
+    bajra: {
+      bestSeason: 'Kharif (Jun 20 – Jul 25) captures natural monsoon rainfall with minimal input cost and fast 80–90 day turnaround.',
+      idealMonths: [5, 6],
+      tempMinC: 22,
+      tempMaxC: 36,
+      idealTempLabel: '26° – 35°C (drought & heat tolerant)',
+      mandiKey: 'Bajra',
+      demandTag: 'Nutri-Cereal & Fodder Demand',
+      howToGrow: [
+        'Select light sandy loam or shallow red soils with good drainage; incorporate FYM during harrowing.',
+        'Sow treated certified hybrid seed (Shanti / Dhanshakti) at 1.8 kg/acre at 45 cm × 15 cm spacing right after first rains.',
+        'Thin crowded seedlings at 12–15 DAS to maintain vigorous uniform earheads and inter-cultivate to break soil crust.',
+        'Give one protective irrigation during grain setting if monsoon pauses longer than 15 days.',
+        'Cut earheads once grain turns hard, sun-dry on clean tarpaulin, and stack stalks for nutritious cattle fodder.'
+      ],
+      fertilizerSchedule: [
+        { stage: 'Land Prep (Basal)', product: 'Vermicompost / FYM + SSP', dose: '1 t FYM + 75 kg SSP/acre' },
+        { stage: 'At Sowing', product: 'NPK 10:26:26 (light starter)', dose: '25 kg/acre beside seed row' },
+        { stage: '25–30 DAS (Booting)', product: 'Neem-Coated Urea (1 split)', dose: '25 kg Urea/acre if soil moisture is adequate' },
+        { stage: 'Grain Set', product: 'Chelated Zinc Mix (optional)', dose: 'Boosts iron/zinc grain nutrition' }
+      ],
+      tempControl: [
+        'Naturally heat-hardy: Thrives up to 38°C with minimal leaf scorching compared to other grains.',
+        'Dry spell conservation: Perform light soil stirring (kolpni) after rain to create a dust mulch that locks soil moisture.',
+        'Avoid cold wet conditions: Do not sow before soil warms; excess waterlogging hurts root establishment.',
+        'Grain storage care: Dry threshed grain below 12% moisture to keep storage pests away in warm months.'
+      ],
+      marketInsight: 'Rising consumer demand for millets (Shree Anna) keeps desi bajra prices steady at Sangamner APMC, while green/dry fodder adds valuable secondary farm income for dairy households.'
+    },
+    cotton: {
+      bestSeason: 'Irrigated summer-start (May) or rainfed monsoon onset (Jun) gives deep root establishment and strong boll load.',
+      idealMonths: [4, 5],
+      tempMinC: 21,
+      tempMaxC: 36,
+      idealTempLabel: '24° – 34°C (boll set) • Sunny dry picking weather',
+      mandiKey: 'Cotton',
+      demandTag: 'Global Fiber & Mill Demand',
+      howToGrow: [
+        'Deep plough black cotton soil to break hardpans and expose dormant bollworm pupae to summer heat.',
+        'Sow treated certified seed (0.9 kg/acre) at 120 cm × 45 cm spacing; plant cowpea or marigold border trap rows.',
+        'Install pheromone traps (5/acre) early for pink bollworm monitoring; avoid unnecessary broad-spectrum sprays.',
+        'Provide critical drip irrigation at square formation and boll development to prevent square/boll shedding.',
+        'Pick dry, fully opened bolls in clean morning hours; keep 1st and late pickings separated by lint quality.'
+      ],
+      fertilizerSchedule: [
+        { stage: 'Land Prep (Basal)', product: 'Vermicompost + DAP + MOP', dose: '2 t FYM + 50 kg DAP + 25 kg MOP/acre' },
+        { stage: '30 DAS (Vegetative)', product: 'Neem-Coated Urea (1st split)', dose: '30 kg Urea/acre after irrigation' },
+        { stage: '60 DAS (Flowering)', product: 'Neem-Coated Urea + 10:26:26', dose: '25 kg Urea + 25 kg 10:26:26/acre' },
+        { stage: 'Boll Development', product: 'Magnesium + Boron foliar', dose: 'Prevents reddening of leaves & boll drop' }
+      ],
+      tempControl: [
+        'Peak heat (>39°C): May-sown irrigated cotton needs early morning drip cycles and organic row mulch to protect young squares.',
+        'Boll shedding control: Avoid extreme dry-to-wet moisture swings during peak hot afternoons.',
+        'Cold end-of-season (<14°C): Slows boll opening — taper Nitrogen after September and finish crop before Feb to avoid pink bollworm.',
+        'Dry harvest care: Store picked kapas in dry ventilated rooms; never pack damp dew-soaked bolls.'
+      ],
+      marketInsight: 'Long-staple cotton rates in Rahuri and Ahilyanagar track global textile demand and government MSP support. Clean, trash-free, dry bolls fetch top grade rates.'
+    }
+  }
 };

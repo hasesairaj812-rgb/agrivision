@@ -9,6 +9,7 @@ window.AGRIVISION_I18N = {
     stripLink: 'Check Weather & Mandi →',
     brandSub: 'Smart Farming Portal',
     navCrops: 'Crop Guides',
+    navSuggestions: 'Suggestions',
     navFertilizers: 'Fertilizers',
     navPlanner: 'Profit Planner',
     navCalendar: 'Season Calendar',
@@ -77,13 +78,19 @@ window.AGRIVISION_I18N = {
     fertSub: 'Explore chemical, complex NPK, organic manures, and micronutrients with recommended doses, crop matches, indicative prices, and safe application tips — synced live from Supabase.',
     climateTitle: 'Regional Climate & Rainfall Zones',
     climateSub: 'Temperature, rainfall, humidity & soil advisories across Sangamner and nearby microclimates.',
-    loginBtn: 'Login'
+    loginBtn: 'Login',
+    sugEyebrow: 'Smart Crop Advisory',
+    sugTitle: 'Crop Suggestion & Growing Guide',
+    sugSub: 'Pick any crop for a complete blueprint — step-by-step growing instructions, best sowing season, fertilizer schedule, temperature control tips, and live mandi market conditions.',
+    sugLiveMandiBtn: '↻ Refresh Live Mandi',
+    sugLiveWeatherBtn: '↻ Check Live Temp'
   },
   mr: {
     stripText: 'संगमनेर व अहिल्यानगर विभाग • रब्बी सल्ला सक्रिय — कांदा व गव्हावर सकाळच्या दवावर लक्ष ठेवा',
     stripLink: 'हवामान व बाजारभाव पहा →',
     brandSub: 'स्मार्ट शेती पोर्टल',
     navCrops: 'पीक मार्गदर्शक',
+    navSuggestions: 'पीक सल्ला',
     navFertilizers: 'खते व पोषण',
     navPlanner: 'नफा नियोजक',
     navCalendar: 'हंगामी दिनदर्शिका',
@@ -152,6 +159,11 @@ window.AGRIVISION_I18N = {
     fertSub: 'रासायनिक, संयुक्त NPK, सेंद्रिय खते आणि सूक्ष्म अन्नद्रव्यांचे प्रमाण, योग्य पिके, अंदाजित दर व सुरक्षित वापर — Supabase वरून थेट अपडेटेड.',
     climateTitle: 'प्रादेशिक हवामान व पर्जन्य विभाग',
     climateSub: 'संगमनेर व परिसरातील तापमान, पाऊस, आर्द्रता व मातीनुसार सल्ला.',
-    loginBtn: 'लॉगिन'
+    loginBtn: 'लॉगिन',
+    sugEyebrow: 'स्मार्ट पीक सल्लागार',
+    sugTitle: 'संपूर्ण पीक सल्ला व मार्गदर्शन',
+    sugSub: 'कोणतेही पीक निवडा — लागवड पद्धत, पेरणीचा सर्वोत्तम हंगाम, खत वेळापत्रक, तापमान नियंत्रण उपाय आणि थेट बाजारभावाची स्थिती एकाच ठिकाणी पहा.',
+    sugLiveMandiBtn: '↻ Live बाजारभाव अपडेट',
+    sugLiveWeatherBtn: '↻ Live तापमान तपासा'
   }
 };
