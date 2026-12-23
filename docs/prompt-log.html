@@ -25,8 +25,18 @@
     li + li { margin-top: 5px; }
     .sign { margin-top: 30px; padding-top: 16px; border-top: 1px dashed var(--line); display: flex; justify-content: space-between; font-size: 0.86rem; color: var(--muted); }
     @media print {
-      body { background: #fff; padding: 0; }
-      .sheet { border: none; box-shadow: none; border-radius: 0; padding: 12px 16px; }
+      @page { margin: 11mm 12mm; }
+      body { background: #fff; padding: 0; font-size: 11.2px; line-height: 1.38; }
+      .sheet { border: none; box-shadow: none; border-radius: 0; padding: 0; }
+      header { padding-bottom: 10px; margin-bottom: 12px; }
+      h1 { font-size: 1.45rem; }
+      .meta { margin-top: 8px; gap: 4px 16px; font-size: 0.8rem; }
+      h2 { font-size: 1rem; margin: 14px 0 6px; }
+      table { font-size: 0.74rem; margin-top: 6px; }
+      th, td { padding: 6px 8px; }
+      tr { break-inside: avoid; }
+      ul { font-size: 0.8rem; margin-top: 4px; }
+      .sign { margin-top: 14px; padding-top: 10px; font-size: 0.8rem; }
       .no-print { display: none; }
     }
   </style>
@@ -43,10 +53,10 @@
       <h1>AgriVision — Prompt Engineering Log &amp; AI Declaration</h1>
       <p style="margin:0;color:var(--muted);font-size:0.92rem">AI-Powered Web Design &amp; Prompt Engineering Challenge | Approved Topic 3: Agriculture Information Portal</p>
       <div class="meta">
-        <div><strong>Student Name:</strong> ___________________________</div>
-        <div><strong>Class &amp; Roll No.:</strong> _______________________</div>
-        <div><strong>GitHub Repo:</strong> ____________________________</div>
-        <div><strong>Live Website URL:</strong> _______________________</div>
+        <div><strong>Student Name:</strong> Sairaj Hase</div>
+        <div><strong>Class &amp; Roll No.:</strong> F.Y.B.Sc.(CS) Div-B</div>
+        <div><strong>GitHub Repo:</strong> https://github.com/hasesairaj812-rgb/agrivision</div>
+        <div><strong>Live Website URL:</strong> https://agrivision-mp20.onrender.com</div>
       </div>
     </header>
 
@@ -92,30 +102,58 @@
         </tr>
         <tr>
           <td>5</td>
-          <td>Create cohesive visual assets with automatic inline SVG fallbacks so no card ever shows a broken image offline.</td>
-          <td>Reliable visuals both online and during offline viva.</td>
-          <td><code>assets/hero-farm.svg</code>, crop visuals &amp; JS fallback generator.</td>
-          <td>Verified responsive aspect ratios across desktop and mobile screens.</td>
+          <td>Replace placeholder SVGs with optimized realistic regional crop photography and add automatic inline SVG fallbacks.</td>
+          <td>Authentic visual polish &amp; reliable offline rendering.</td>
+          <td>10 optimized JPG assets (<code>hero-farm.jpg</code> + 9 <code>crop-*.jpg</code>) with error fallbacks.</td>
+          <td>Optimized file sizes (7.5 MB → 1.7 MB) to prevent Git push timeouts; visually checked every crop photo.</td>
         </tr>
         <tr>
           <td>6</td>
-          <td>Prepare README, AI-use declaration, project description &amp; verify desktop/mobile responsiveness.</td>
-          <td>Complete Round-I checklist &amp; GitHub quality (10 marks).</td>
-          <td>Complete docs folder &amp; print-ready PDF log.</td>
-          <td>Audited layout at 1440px and 390px; confirmed zero console errors and zero leaked keys.</td>
+          <td>Integrate dedicated Supabase backend (<code>agrivision</code>) with Auth (Farmer/Admin), Fertilizers, Climate Zones, live Mandi rates &amp; Admin Panel.</td>
+          <td>Real cloud persistence, live data &amp; role-based management.</td>
+          <td><code>js/supabase-config.js</code>, <code>js/cloud.js</code>, Postgres schema with RLS policies &amp; Admin dashboard tabs.</td>
+          <td>Fixed <code>profiles</code> RLS infinite recursion via <code>private.get_my_role()</code>; kept only public <code>sb_publishable_*</code> key in browser.</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>Convert portal into an installable Progressive Web App (PWA) for mobile &amp; desktop installation.</td>
+          <td>Offline access &amp; app-store / home-screen installability.</td>
+          <td><code>manifest.json</code>, <code>sw.js</code> service worker &amp; <code>192×192</code> / <code>512×512</code> app icons.</td>
+          <td>Diagnosed PWABuilder MIME error on Render and renamed <code>.webmanifest</code> → <code>manifest.json</code> with separate <code>any</code>/<code>maskable</code> icons.</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td>Add Save Profile feedback, clean standalone footer copy, and improve error/success messaging.</td>
+          <td>Clear UX feedback &amp; polished product branding.</td>
+          <td>Inline success/error banner, button state (<code>Saving...</code> → <code>✓ Saved</code>) &amp; global toast notification.</td>
+          <td>Verified live profile updates persist in Supabase and role escalation stays blocked by RLS.</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td>Add a complete Crop Suggestion &amp; Smart Advisory section with sowing season, how to grow, fertilizer schedule, temperature control &amp; Live Mandi.</td>
+          <td>All-in-one actionable farmer advisory per crop.</td>
+          <td><code>#suggestions</code> section, <code>DATA.cropSuggestions</code> (9 crops), live Open-Meteo temp check, Supabase Live Mandi refresh &amp; e-NAM/Agmarknet links.</td>
+          <td>Fixed <code>.reveal</code> opacity delay on hash jumps, tightened single-line desktop nav &amp; checked 9/9 crop coverage.</td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td>Elevate overall UI/UX to feel more professional &amp; app-like across desktop and mobile.</td>
+          <td>Flagship presentation, fast navigation &amp; mobile ergonomics.</td>
+          <td>Hero quick-search bar, <code>Ctrl+K</code> Command Palette, ScrollSpy, scroll progress hairline, Profit copy/share, Print view &amp; sticky mobile bottom dock.</td>
+          <td>Audited at 1440px and 390px with zero overflow; bumped PWA cache to <code>agrivision-v6</code> &amp; deployed live on Render.</td>
         </tr>
       </tbody>
     </table>
 
     <h2>2. AI Tools Disclosed &amp; Individual Contribution</h2>
     <ul>
-      <li><strong>AI Tools Used:</strong> Google Gemini / Antigravity AI Assistant (used for architecture planning, layout drafting, code generation, Marathi copy drafting, SVG artwork assistance, and documentation structure).</li>
-      <li><strong>Individual Contribution:</strong> Chose Topic 3 &amp; Sangamner regional focus, reviewed and tested all calculations and links, verified desktop/mobile layouts, managed the GitHub repository &amp; commits, deployed the live website, and prepared to explain and modify the code live during Round II.</li>
+      <li><strong>AI Tools Used:</strong> Antigravity AI Assistant (Google DeepMind) powered by Google Gemini &amp; Nano Banana image generation (used for architecture planning, HTML/CSS/JS implementation, Marathi copy drafting, Supabase SQL/RLS design, debugging, photography generation, and documentation).</li>
+      <li><strong>Individual Contribution:</strong> Selected Topic 3 &amp; Sangamner regional focus, tested farmer registration/login/admin workflows, resolved hosting &amp; PWA packaging issues, reviewed all crop data &amp; official links, managed the GitHub repository &amp; Render deployment, and prepared to explain and modify the code live during Round II.</li>
     </ul>
 
     <div class="sign">
       <span>I confirm this is my original individual competition entry.</span>
-      <span>Signature: ______________________ &nbsp; Date: ____________</span>
+      <span>Signature: ______________________ &nbsp; Date: 23 Dec 2026</span>
     </div>
   </article>
 </body>
